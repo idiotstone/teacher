@@ -1,0 +1,96 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "C: 编译并运行 (.c)",
+            "type": "shell",
+            "command": "gcc",
+            "args": [
+                "-g",
+                "-O0",
+                "-Wall",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}.exe",
+                "&&",
+                "${fileDirname}/${fileBasenameNoExtension}.exe"
+            ],
+            "options": {
+                "env": {
+                    "PATH": "C:\\Users\\78262\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin;${env:PATH}"
+                }
+            },
+            "group": "build",
+            "problemMatcher": ["$gcc"],
+            "detail": "用 WinLibs GCC 16 编译当前 .c 文件并运行"
+        },
+        {
+            "label": "C++: 编译并运行 (.cpp)",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-g",
+                "-O0",
+                "-Wall",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}.exe",
+                "&&",
+                "${fileDirname}/${fileBasenameNoExtension}.exe"
+            ],
+            "options": {
+                "env": {
+                    "PATH": "C:\\Users\\78262\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin;${env:PATH}"
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "detail": "用 WinLibs g++ 16 编译当前 .cpp 文件并运行"
+        },
+        {
+            "label": "C++: 编译看汇编 (-O0)",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-O0",
+                "-c",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}.o",
+                "&&",
+                "objdump",
+                "-d",
+                "-Mintel",
+                "${fileDirname}/${fileBasenameNoExtension}.o"
+            ],
+            "options": {
+                "env": {
+                    "PATH": "C:\\Users\\78262\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin;${env:PATH}"
+                }
+            },
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "编译当前文件并反汇编（上课看指令用）"
+        },
+        {
+            "label": "查看目标文件符号 (nm)",
+            "type": "shell",
+            "command": "nm",
+            "args": [
+                "-C",
+                "${file}"
+            ],
+            "options": {
+                "env": {
+                    "PATH": "C:\\Users\\78262\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin;${env:PATH}"
+                }
+            },
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "对当前 .o/.exe 文件查看符号表（-C 还原 C++ 修饰名）"
+        }
+    ]
+}

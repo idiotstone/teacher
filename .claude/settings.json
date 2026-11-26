@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"C:\\\\Users\\\\78262\\\\AppData\\\\Local\\\\Microsoft\\\\WinGet\\\\Packages\\\\oschwartz10612.Poppler_Microsoft.Winget.Source_8wekyb3d8bbwe\\\\poppler-25.07.0\\\\Library\\\\bin\\\\pdftotext.exe\" -layout \"01 - C++第1节课 - C_C++区别一.pdf\" 备课/pdf_text_lesson1.txt)"
+    ]
+  }
+}

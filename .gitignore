@@ -1,0 +1,15 @@
+# 构建产物
+*.o
+*.obj
+*.exe
+*.dll
+*.s
+*.so
+*.a
+*.lib
+*.pdb
+*.ilk
+build/
+
+# 本地私有配置
+.claude/settings.local.json
