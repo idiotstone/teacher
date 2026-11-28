@@ -9,11 +9,21 @@
 
 from pathlib import Path
 
-BASE = Path(r"D:\esma_private\讲课\第12节课示例")
+BASE = Path(__file__).resolve().parent.parent / "第12节课示例"
 
-MINGW_SETUP = """set "MINGW=C:\\Users\\78262\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin"
-set "PATH=%MINGW%;%PATH%"
-"""
+# 优先使用 PATH；若尚未重开终端，则动态查找 winget 安装目录。
+# 不写死用户名、盘符、包目录后缀或 GCC 版本。
+MINGW_SETUP = r'''where g++ >nul 2>&1
+if errorlevel 1 if exist "C:\msys64\ucrt64\bin\g++.exe" set "PATH=C:\msys64\ucrt64\bin;%PATH%"
+where g++ >nul 2>&1
+if errorlevel 1 if exist "C:\msys64\mingw64\bin\g++.exe" set "PATH=C:\msys64\mingw64\bin;%PATH%"
+where g++ >nul 2>&1
+if errorlevel 1 (
+    for /d %%P in ("%LOCALAPPDATA%\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_*") do (
+        if exist "%%~fP\mingw64\bin\g++.exe" set "PATH=%%~fP\mingw64\bin;%PATH%"
+    )
+)
+'''
 
 # 运行"会输出中文的 exe"的辅助写法：切 UTF-8 -> 运行 -> 切回 GBK
 def run_cn(exe_and_args):
@@ -32,15 +42,15 @@ echo ==============================================================
 echo  第12节课 环境自检
 echo ==============================================================
 echo.
-echo [1] g++ 版本（应为 16.2.0 MinGW-W64）
+echo [1] g++ 版本
 g++ --version
 echo.
 echo [2] 编译器路径
 where g++
 echo.
 echo --------------------------------------------------------------
-echo  若提示找不到 g++：VS Code 是装编译器前开的，彻底退出重开；
-echo  或把上面 MINGW 路径临时加进 PATH。
+echo  若提示找不到 g++：先运行根目录 00_setup_and_check.cmd；
+echo  安装完成后重新打开终端。
 echo --------------------------------------------------------------
 popd
 endlocal
@@ -83,7 +93,7 @@ echo.
 g++ public_inherit.cpp -o public_inherit.exe
 if errorlevel 1 ( echo [失败] 编译出错 & popd & exit /b 1 )
 """ + run_cn("public_inherit.exe") + """echo.
-echo [2] 内存布局：基类成员在前，private 也占内存
+echo [2] 内存布局：观察当前编译器的实际结果
 echo.
 g++ memory_layout.cpp -o memory_layout.exe
 if errorlevel 1 ( echo [失败] 编译出错 & popd & exit /b 1 )
@@ -103,7 +113,7 @@ g++ -c error_outer_access.cpp
 
 echo.
 echo --------------------------------------------------------------
-echo  结论：基类 private 能继承但不可访问；
+echo  结论：基类 private 位于基类子对象中，但派生类不能直接访问；
 echo        只有 public 继承对外保持 is-a 关系。
 echo --------------------------------------------------------------
 popd
@@ -140,12 +150,30 @@ popd
 endlocal
 """,
 
+    "04_polymorphism_teaser/show_04.bat": """@echo off
+setlocal
+""" + MINGW_SETUP + """pushd "%~dp0"
+
+echo ==============================================================
+echo  选讲彩蛋：动物园程序员面试（运行时多态）
+echo ==============================================================
+echo.
+g++ -std=c++17 -Wall -Wextra -pedantic polymorphism_teaser.cpp -o polymorphism_teaser.exe
+if errorlevel 1 ( echo [失败] 编译出错 & popd & exit /b 1 )
+""" + run_cn("polymorphism_teaser.exe") + """echo.
+echo --------------------------------------------------------------
+echo  结论：继承让对象成为一家人，虚函数让对象说自己的话。
+echo --------------------------------------------------------------
+popd
+endlocal
+""",
+
     "run_all.bat": """@echo off
 setlocal
 pushd "%~dp0"
 
 echo ==============================================================
-echo  第12节课 一键演示（继承与构造析构）
+echo  第12节课 一键演示（继承主线 + 多态彩蛋）
 echo ==============================================================
 echo.
 call "00_env\\check_env.bat"
@@ -155,6 +183,8 @@ echo.
 call "02_access_control\\show_02.bat"
 echo.
 call "03_ctor_dtor\\show_03.bat"
+echo.
+call "04_polymorphism_teaser\\show_04.bat"
 
 echo.
 echo 全部演示完成。

@@ -1,152 +1,142 @@
-# 第 12 节课示例 —— 继承和多态1（配套可运行演示）
+# 第 12 节课示例：继承主线 + 多态彩蛋
 
-> 对应课件：`12 - C++第12节课 - 继承和多态1.pdf`
-> 覆盖知识点：**认识继承（组合 vs 继承）/ 继承方式与访问限定 / 派生类对象的构造和析构**
-> 说明：课件标题含"多态1"，但本节 PDF 正文只讲继承；多态将在后续课程展开，本示例末尾已埋伏笔。
+> 配套课件：[12 - C++第12节课 - 继承和多态1.pdf](../12%20-%20C++第12节课%20-%20继承和多态1.pdf)  
+> 核心内容：组合与继承、继承方式与访问限定、派生类构造和析构。  
+> 选讲彩蛋：用 5 分钟的“动物园程序员面试”建立运行时多态的第一印象。
 
----
+## 一、这套示例是否适合试讲
 
-## 一、编译环境（已装好）
+总体合理，知识顺序是“先选关系，再看权限，最后看对象生命周期”，与 PDF 正文一致。建议按下面的边界来讲：
 
-| 组件 | 版本 | 用途 |
-|---|---|---|
-| WinLibs MinGW-w64 (GCC) | 16.2.0 | 主力编译器：g++（本节全是 C++，不用 gcc） |
-| VS Code + C/C++ 插件 | — | 已配好 IntelliSense 和一键编译任务（见 `..\..\.vscode\`） |
+1. **前三部分是本课必讲主线，约 35 分钟。**
+2. **PDF 正文实际上还没有正式展开多态。** 第四部分只作 5 分钟彩蛋，不在本节深挖虚表、动态绑定实现和纯虚函数。
+3. `sizeof` 和成员偏移只表示**当前编译器的实测布局**，不能讲成所有平台都必须如此。
+4. `public` 继承不仅是语法上的可转换，更表达“派生类对象可以当作基类对象使用”的 is-a 关系。
 
-**安装方式**（重装电脑后一条命令恢复）：
+推荐记忆句：
 
-```powershell
-winget install --id BrechtSanders.WinLibs.POSIX.UCRT -e
-```
+- **选关系：有一个，用组合；是一种，用继承。**
+- **看权限：公有原样，保护全保，私有全私；基类私有，派生类别惦记。**
+- **看顺序：进场先长辈，退场先晚辈。**
+- **看多态：继承让对象成为一家人，虚函数让对象说自己的话。**
 
-- 安装路径已自动加入**用户 PATH**：新开的 cmd / PowerShell 里 `g++` 直接可用。
-- ⚠️ 本节全部是 C++ 代码，只用 `g++`，不涉及 PATH 里那个老的 TelinkSDK `gcc` 的坑。
-- 但 `three_ways.cpp` 用到 `static_assert` + `std::is_convertible`，脚本里已显式加 `-std=c++17`。
+## 二、明天上课前只做两步
 
-## 二、快速开始
+### 方法 A：双击（最省心）
 
-**上课看 [课堂演示手册.md](课堂演示手册.md)** —— 三个知识点的逐分钟演示流程、全部命令与预期输出、话术板书、防翻车清单。
+1. 双击 `00_setup_and_check.cmd`：优先复用 PATH 或 `C:\msys64` 中已有的 `g++`；若确实没有编译器，才通过 winget 安装 WinLibs MinGW-w64。随后加入用户 PATH，并编译运行一个最小 C++17 程序。
+2. 双击 `01_run_class_demo.cmd`：编译并运行全部正常示例，同时确认 4 个故意写错的示例确实被编译器拦截。
 
-```
-00_env\check_env.bat          ← 先跑这个：环境自检（1 分钟）
-run_all.bat                   ← 一键演示全部 3 个知识点（约 20 秒跑完）
-```
-
-也可以按知识点单独运行（上课讲到哪跑到哪）：
-
-| 脚本 | 演示内容 | 对应课件 |
-|---|---|---|
-| `01_composition_inherit\show_01.bat` | 组合 vs 继承：两个对象关系各跑一遍 | 1.1–1.3 |
-| `02_access_control\show_02.bat` | 访问限定 + 内存布局 + 三种继承方式 + 2 个报错 | 2.1–2.2 |
-| `03_ctor_dtor\show_03.bat` | 构造/析构顺序 + 2 个报错 | 3.1–3.2 |
-
-每个知识点目录里还有 `error_*.cpp` 文件——**故意写错、预期编译报错**的示例，
-文件头注释里写明了预期错误信息，上课现场编译给学生看报错原文。
-
-## 三、每个演示预期看到什么（验收标准）
-
-### 1. 组合 vs 继承（01_composition_inherit）
-
-- `composition.cpp`：`张三，出生日期：2005-3-15`（Birthday 对象是 Person 的**成员变量**）
-- `inheritance.cpp`：`姓名：李四，年龄：20，学号：898967755`（Student **复用** Person 的成员函数）
-
-### 2. 继承方式与访问限定（02_access_control）
-
-- `public_inherit.cpp` 运行：
-  ```
-  外部访问 b.ma = 11
-  派生类内访问 ma = 11
-  派生类内访问 mb = 22
-  sizeof(A) = 12
-  sizeof(B) = 16
-  ```
-- `memory_layout.cpp` 运行（**内存布局实证**）：
-  ```
-  B 对象共 16 字节，各成员相对首地址的偏移：
-    A::ma 偏移 0 字节
-    A::mb 偏移 4 字节
-    A::mc 偏移 8 字节   <- private 照样占内存
-    B::md 偏移 12 字节   <- 自己的成员排在最后
-  ```
-- `three_ways.cpp` 运行：三条 `static_assert` 通过 → **只有 public 继承对外保持 is-a 关系**；
-  三种继承在派生类内部都能访问 `ma`。
-- 两个报错示例：
-  - `error_base_private.cpp` → `'int A::mc' is private within this context`
-  - `error_outer_access.cpp` → `'int A::mb' is protected within this context`
-
-### 3. 派生类对象的构造和析构（03_ctor_dtor）
-
-- `ctor_dtor.cpp` 运行（**顺序实证**）：
-  ```
-  --- 创建 Student 对象 ---
-  ① Person(string, int, string)  构造
-  ② Student(string, int, string, string)  构造
-  --- main 结束，对象离开作用域，开始析构 ---
-  ③ ~Student()  析构
-  ④ ~Person()  析构
-  ```
-- 两个报错示例：
-  - `error_init_base_member.cpp` → `class 'Student' does not have any field named '_name'`
-  - `error_no_default_ctor.cpp` → `no matching function for call to 'Person::Person()'`
-
-## 四、命令速查（新终端手动演示用）
+### 方法 B：在 PowerShell 中执行
 
 ```powershell
-# 编译并运行
-g++ xxx.cpp -o xxx.exe          # C++
+powershell -NoProfile -ExecutionPolicy Bypass -File .\00_env\setup_env.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run_all.ps1
+```
+
+若想在总验证中展开显示 4 段预期报错的完整诊断：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run_all.ps1 -ShowCompilerErrors
+```
+
+`setup_env.ps1` 不依赖用户名、盘符或固定 GCC 版本：它依次检查 PATH、常见 MSYS2 目录和 winget 的动态安装目录，全部未找到时才执行安装。
+
+## 三、课堂流程
+
+| 顺序 | 内容 | 建议时长 | 入口 |
+|---|---|---:|---|
+| 1 | 组合 vs 继承：先判断 a-part-of / a-kind-of | 8 分钟 | `01_composition_inherit` |
+| 2 | 三种继承方式、访问限定、对象布局观察 | 15 分钟 | `02_access_control` |
+| 3 | 基类/派生类构造析构顺序 | 12 分钟 | `03_ctor_dtor` |
+| 4 | 动物园程序员面试：运行时多态预告 | 5 分钟，可选 | `04_polymorphism_teaser` |
+| 收尾 | 三道小测 + 一句话复盘 | 3–5 分钟 | [课堂演示手册.md](课堂演示手册.md) |
+
+时间不够时，先删第四部分和彩蛋，前三部分的主线不受影响。
+
+## 四、验收时应看到什么
+
+### 1. 组合 vs 继承
+
+- `composition.cpp`：`张三，出生日期：2005-3-15`
+- `inheritance.cpp`：`姓名：李四，年龄：20，学号：898967755`
+
+### 2. 访问控制
+
+- `public_inherit.cpp`：派生类内部能访问 `public/protected`，外部只能访问保持为 `public` 的成员。
+- `memory_layout.cpp`：第一行明确提示“本机实测”；常见 GCC 实现通常显示 A 的三个 `int` 加 B 的一个 `int`，但数值不是跨编译器承诺。
+- `three_ways.cpp`：三条 `static_assert` 通过，说明只有 `public` 继承对外保持可转换的 is-a 关系。
+- 两个 `error_*.cpp`：分别出现 `is private within this context` 和 `is protected within this context`。
+
+### 3. 构造和析构
+
+```text
+--- 创建 Student 对象 ---
+① Person(string, int, string)  构造
+② Student(string, int, string, string)  构造
+--- main 结束，对象离开作用域，开始析构 ---
+③ ~Student()  析构
+④ ~Person()  析构
+```
+
+另外两个错误示例应分别包含 `does not have any field named` 和 `no matching function for call`。
+
+### 4. 多态彩蛋
+
+同一个 `interview(const Animal&)` 依次接收猫、狗、鸭，实际调用各自 `override` 的 `speak()`：
+
+```text
+猫选手：喵！我有九条命，改需求请先排队。
+狗选手：汪！protected 骨头，外人不许碰。
+鸭选手：嘎！这不是 Bug，这是未写进文档的特性。
+```
+
+课堂只追问一句：**“主持函数明明只认识 Animal，为什么三位选手说出了不同台词？”** 然后用“`virtual` + 实际对象类型”揭晓即可。
+
+## 五、单独手动演示的命令
+
+```powershell
+# 正常示例
+& g++ -std=c++17 -Wall -Wextra -pedantic .\xxx.cpp -o .\xxx.exe
 .\xxx.exe
 
-# 故意编译报错的示例（报错原文就是教学内容）
-g++ -c error_xxx.cpp            # 只编译，报错即预期结果
-
-# 编译期断言演示（C++17）
-g++ -std=c++17 three_ways.cpp -o three_ways.exe
+# 故意报错的示例：报错本身就是教学内容
+& g++ -std=c++17 -Wall -Wextra -pedantic -c .\error_xxx.cpp
 ```
 
-VS Code 里（上课改代码最方便）：打开 .cpp 文件后按 `Ctrl+Shift+B`
-选择任务：**C++: 编译并运行 / 编译看汇编 / 查看目标文件符号**（配置见 `..\..\.vscode\tasks.json`）。
+所有正常示例统一使用 C++17 和警告参数，避免课堂上每个文件记一套命令。
 
-## 五、目录结构
+## 六、目录结构
 
-```
+```text
 第12节课示例/
-├── README.md                       本文件
-├── 课堂演示手册.md                  逐分钟演示流程（上课用这本）
-├── run_all.bat                     一键演示全部
-├── 00_env/check_env.bat            环境自检
-├── 01_composition_inherit/         组合 vs 继承（课件 1.1–1.3）
-│   ├── composition.cpp             组合：生日是人类的一部分
-│   ├── inheritance.cpp             继承：学生是人类的一种
-│   └── show_01.bat
-├── 02_access_control/              继承方式与访问限定（课件 2.1–2.2）
-│   ├── public_inherit.cpp          公有继承 + 访问限定 + sizeof
-│   ├── memory_layout.cpp           内存布局：偏移实测
-│   ├── three_ways.cpp              三种继承方式 static_assert 验证
-│   ├── error_base_private.cpp      报错：派生类访问基类 private
-│   ├── error_outer_access.cpp      报错：外部访问 protected
-│   └── show_02.bat
-└── 03_ctor_dtor/                   构造与析构（课件 3.1–3.2）
-    ├── ctor_dtor.cpp               正确示例：顺序实证
-    ├── error_init_base_member.cpp  报错：派生类初始化基类成员
-    ├── error_no_default_ctor.cpp   报错：未显式调用基类构造
-    └── show_03.bat
+├── 00_setup_and_check.cmd              双击安装并验证环境
+├── 01_run_class_demo.cmd               双击编译运行全套示例
+├── run_all.ps1                         可移植的一键验证入口
+├── README.md
+├── 课堂演示手册.md
+├── 00_env/
+│   └── setup_env.ps1                   查找/安装 g++、更新 PATH、冒烟测试
+├── 01_composition_inherit/
+│   ├── composition.cpp
+│   └── inheritance.cpp
+├── 02_access_control/
+│   ├── public_inherit.cpp
+│   ├── memory_layout.cpp
+│   ├── three_ways.cpp
+│   └── error_*.cpp
+├── 03_ctor_dtor/
+│   ├── ctor_dtor.cpp
+│   └── error_*.cpp
+└── 04_polymorphism_teaser/
+    └── polymorphism_teaser.cpp
 ```
 
-## 六、与第 1 节课示例的衔接
+旧版 `.bat` 仍保留用于原来的分段课堂流程；新机器和新终端以 `.cmd + PowerShell` 入口为准，因为它不写死用户名、盘符或 winget 版本目录。
 
-- 沿用同一套工具链、同一个 `.vscode` 任务配置、同一套"源码 UTF-8 + bat GBK/CRLF"约定。
-- 沿用"**故意写错、用编译器报错原文教学**"的设计（`error_*.cpp` 不参与正常构建）。
-- 第 1 节课用 `nm` 看符号**自证**重载原理；本节改用 `static_assert` 编译期断言**自证**继承规则——
-  思路一致：**让编译器自己开口说话**，比老师口头解释更有说服力。
-- 承接第 1 节课结尾伏笔（`const int &a = 20;` 引用），本节进入类与类的关系，是 OOP 的第一课。
+## 七、课件中需要提前知道的两个笔误
 
-## 七、已知的编码小知识（本机中文 Windows）
+1. 课件访问示例中的 `end` 应为 `endl`。
+2. 课件构造函数正确版写成了 `Person(name, age, id)`，第三个参数语义上应为 `sex`；示例代码已修正为 `Person(name, age, sex)`。
 
-- `.bat` 脚本是 **GBK 编码 + CRLF**（中文 Windows cmd 的标准姿势，直接双击即可）。
-- 源码 `.cpp` 是 **UTF-8**（VS Code 默认，中文注释正常）。
-- 与第一课不同：本节程序输出含中文（人名、中文标签），因此 `show_*.bat` 在**每处运行 exe 前后**
-  临时 `chcp 65001` / `chcp 936`——中文提示行始终在 GBK 代码页下输出，程序输出在 UTF-8 下输出，
-  两边都不乱码。手动敲命令演示时，若程序输出中文乱码，先在终端敲 `chcp 65001`。
-- 编译器报错里引用源码行时中文注释可能显示乱码（两种编码不一致所致），
-  不影响演示——报错信息本身是英文。
-- 上课请在 **cmd 或双击**运行 `show_*.bat`，不要在 Git Bash 终端里跑（GBK 会乱码）。
+完整逐分钟话术、互动题和防翻车提示见 [课堂演示手册.md](课堂演示手册.md)。

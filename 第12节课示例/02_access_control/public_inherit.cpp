@@ -47,8 +47,9 @@ int main()
     // cout << b.mc << endl;   // 错误：private 外部不能访问
     b.func();
 
-    cout << "sizeof(A) = " << sizeof(A) << endl;   // 12：3 个 int
-    cout << "sizeof(B) = " << sizeof(B) << endl;   // 16：基类 12 + 自己 4
+    // 下列数值是当前 GCC 的实测结果；对象填充和具体大小由编译器决定。
+    cout << "sizeof(A) = " << sizeof(A) << endl;
+    cout << "sizeof(B) = " << sizeof(B) << endl;
 
     return 0;
 }
