@@ -4,7 +4,7 @@
 class CSeqStack {
 public:
     explicit CSeqStack(int size = 20) : data_(nullptr), top_(-1), capacity_(size) {
-        if (size <= 0) throw std::invalid_argument("容量必须为正");
+        if (size <= 0) throw std::invalid_argument("capacity must be positive");
         data_ = new int[capacity_];
     }
     ~CSeqStack() { delete[] data_; }
@@ -14,15 +14,15 @@ public:
     bool empty() const { return top_ == -1; }
     bool full() const { return top_ == capacity_ - 1; }
     void push(int value) {
-        if (full()) throw std::overflow_error("栈已满");
+        if (full()) throw std::overflow_error("stack is full");
         data_[++top_] = value;
     }
     void pop() {
-        if (empty()) throw std::underflow_error("栈为空");
+        if (empty()) throw std::underflow_error("stack is empty");
         --top_;
     }
     int top() const {
-        if (empty()) throw std::underflow_error("栈为空");
+        if (empty()) throw std::underflow_error("stack is empty");
         return data_[top_];
     }
 private:
@@ -33,13 +33,13 @@ private:
 
 int main() {
     CSeqStack st(5);
-    std::cout << std::boolalpha << "初始为空: " << st.empty() << '\n';
+    std::cout << std::boolalpha << "initially empty: " << st.empty() << '\n';
     st.push(10);
     st.push(20);
     st.push(30);
-    std::cout << "栈顶: " << st.top() << '\n';
+    std::cout << "top: " << st.top() << '\n';
     st.pop();
-    std::cout << "出栈后栈顶: " << st.top() << '\n';
-    std::cout << "为空: " << st.empty() << '\n';
-    std::cout << "已满: " << st.full() << '\n';
+    std::cout << "top after pop: " << st.top() << '\n';
+    std::cout << "empty: " << st.empty() << '\n';
+    std::cout << "full: " << st.full() << '\n';
 }

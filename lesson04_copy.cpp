@@ -6,18 +6,18 @@ public:
     Person(const char* name = "", int age = 0)
         : name_(new char[std::strlen(name) + 1]), age_(age) {
         std::strcpy(name_, name); // 前置条件：name 是非空的有效 C 字符串
-        std::cout << "构造 " << name_ << '\n';
+        std::cout << "Constructed " << name_ << '\n';
     }
 
     Person(const Person& other)
         : name_(new char[std::strlen(other.name_) + 1]), age_(other.age_) {
         std::strcpy(name_, other.name_);
-        std::cout << "拷贝构造 " << name_ << '\n';
+        std::cout << "Copy-constructed " << name_ << '\n';
     }
 
     Person& operator=(const Person& other) {
         if (this == &other) {
-            std::cout << "自赋值，保持原状\n";
+            std::cout << "Self-assignment, unchanged\n";
             return *this;
         }
         // 先分配并复制，成功后才释放旧缓冲区；new 抛异常时原对象保持不变。
@@ -26,12 +26,12 @@ public:
         delete[] name_;
         name_ = fresh;
         age_ = other.age_;
-        std::cout << "赋值 " << name_ << '\n';
+        std::cout << "Assigned " << name_ << '\n';
         return *this;
     }
 
     ~Person() {
-        std::cout << "析构 " << name_ << '\n';
+        std::cout << "Destroyed " << name_ << '\n';
         delete[] name_;
     }
 
@@ -59,7 +59,7 @@ int main() {
     a.rename("wang");
     std::cout << "a=" << a.name() << " b=" << b.name()
               << " c=" << c.name() << '\n';
-    std::cout << "独立缓冲区: " << (a.data() != b.data()) << '\n';
+    std::cout << "independent buffers: " << (a.data() != b.data()) << '\n';
     c = c;                     // 安全验证自赋值
     Person empty;              // 默认构造也实际分配有效的空字符串
     empty = b;

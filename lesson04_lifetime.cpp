@@ -3,10 +3,10 @@
 class Trace {
 public:
     explicit Trace(int id) : id_(id) {
-        std::cout << "构造 " << id_ << '\n';
+        std::cout << "Constructed " << id_ << '\n';
     }
     ~Trace() {
-        std::cout << "析构 " << id_ << '\n';
+        std::cout << "Destroyed " << id_ << '\n';
     }
     void show() const {
         std::cout << "this->id = " << this->id_ << '\n';
@@ -26,5 +26,5 @@ int main() {
     }
     Trace* d = new Trace(4);
     delete d;
-    std::cout << "到达 main 末尾\n";
+    std::cout << "Reached end of main\n";
 }
