@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='470' viewBox='0 0 900 470' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<style>.panel{fill:#fafafa;stroke:#d0d0d0}.ti{font-size:16px;font-weight:bold}.cm{font-size:13px;text-anchor:middle;fill:#5f6368}.mono{font-family:Consolas,Courier New,monospace;font-size:15px;fill:#202124}.good{font-size:12px;fill:#137333}.bad{font-size:12px;fill:#c5221f}.ns{font-family:Consolas,Courier New,monospace;font-size:15px;text-anchor:middle;fill:#202124}</style>
+<rect width='900' height='470' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>using 声明 和 using 指令</text>
+
+<rect x='290' y='52' width='140' height='46' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/><text class='ns' x='360' y='81'>A { x = 1 }</text>
+<rect x='470' y='52' width='140' height='46' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/><text class='ns' x='540' y='81'>B { x = 2 }</text>
+<text class='cm' x='450' y='116'>A 和 B 里都有一个变量 x</text>
+
+<rect class='panel' x='20' y='132' width='420' height='320' rx='10'/>
+<text class='ti' x='36' y='160' fill='#c5221f'>using 声明：只引入一个名字</text>
+<rect x='40' y='176' width='380' height='60' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='mono' x='56' y='200'>using A::x;</text><text class='good' x='56' y='222'>在当前位置声明了名字 x</text>
+<rect x='40' y='246' width='380' height='60' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text class='mono' x='56' y='270'>using B::x;</text><text class='bad' x='56' y='292'>报错：x conflicts with a previous declaration</text>
+<text class='cm' x='230' y='344'>每一行都真的声明了名字 x，第二行就冲突</text>
+<text class='cm' x='230' y='366'>哪怕后面没有用到 x，写下声明时就报错</text>
+
+<rect class='panel' x='460' y='132' width='420' height='320' rx='10'/>
+<text class='ti' x='476' y='160' fill='#137333'>using 指令：引入整个命名空间</text>
+<rect x='480' y='172' width='380' height='46' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='mono' x='496' y='192'>using namespace A;</text><text class='good' x='496' y='209'>不报错：查找名字时多去 A 里找</text>
+<rect x='480' y='226' width='380' height='46' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='mono' x='496' y='246'>using namespace B;</text><text class='good' x='496' y='263'>不报错：查找名字时多去 B 里找</text>
+<rect x='480' y='280' width='380' height='46' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='mono' x='496' y='300'>A::x   B::x</text><text class='good' x='496' y='317'>带前缀，没有歧义，输出 1 2</text>
+<rect x='480' y='334' width='380' height='46' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text class='mono' x='496' y='354'>x</text><text class='bad' x='496' y='371'>报错：reference to 'x' is ambiguous（用到才暴露）</text>
+<text class='cm' x='670' y='414'>指令本身不报错，用到有冲突的名字时才报“不明确”</text>
+<text class='cm' x='670' y='436'>头文件里不要写 using namespace xxx;</text>
+</svg>

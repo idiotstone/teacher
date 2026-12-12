@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='300' viewBox='0 0 800 300' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<style>.big{font-family:Consolas,Courier New,monospace;font-size:34px;text-anchor:middle}.h{text-anchor:middle;font-size:16px;font-weight:bold}.s{text-anchor:middle;font-size:13px;fill:#5f6368}.m{text-anchor:middle;font-size:15px;fill:#202124}</style>
+<rect width='800' height='300' fill='#ffffff'/>
+<text x='400' y='38' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>怎么读：以 * 为界，const 在哪一边就锁哪一边</text>
+
+<text class='big' x='170' y='100' fill='#1a73e8'>const int</text>
+<text class='big' x='300' y='100' fill='#5f6368'>*</text>
+<text class='big' x='400' y='100' fill='#e37400'>const</text>
+<text class='big' x='540' y='100' fill='#202124'>p4</text>
+
+<path d='M80,115 L80,125 L260,125 L260,115' fill='none' stroke='#1a73e8' stroke-width='2'/>
+<path d='M345,115 L345,125 L455,125 L455,115' fill='none' stroke='#e37400' stroke-width='2'/>
+<path d='M170,125 L170,173' fill='none' stroke='#1a73e8' stroke-width='2'/>
+<path d='M400,125 L400,148 L520,148 L520,173' fill='none' stroke='#e37400' stroke-width='2'/>
+
+<rect x='40' y='175' width='350' height='90' rx='8' fill='#e8f0fe' stroke='#1a73e8'/>
+<text class='h' x='215' y='203' fill='#1a73e8'>const 在 * 的左边</text>
+<text class='m' x='215' y='230'>锁住指向的对象：*p4 不能改</text>
+<text class='s' x='215' y='252'>const int *p 与 int const *p 等价</text>
+
+<rect x='410' y='175' width='350' height='90' rx='8' fill='#fef3e0' stroke='#e37400'/>
+<text class='h' x='585' y='203' fill='#e37400'>const 在 * 的右边</text>
+<text class='m' x='585' y='230'>锁住指针自己：p4 不能改指向</text>
+<text class='s' x='585' y='252'>必须在定义时初始化</text>
+</svg>

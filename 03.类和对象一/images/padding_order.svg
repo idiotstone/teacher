@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='360' viewBox='0 0 900 360' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<style>.ti{font-size:16px;font-weight:bold;fill:#202124}.cell{font-size:14px;text-anchor:middle;fill:#202124}.pad{font-size:13px;text-anchor:middle;fill:#5f6368}.off{font-size:12px;text-anchor:middle;fill:#5f6368}.n{font-size:13px;text-anchor:middle;fill:#5f6368}</style>
+<rect width='900' height='360' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>成员相同，顺序不同，sizeof 不同（每格 1 字节的比例相同）</text>
+
+<text class='ti' x='30' y='76'>Padded { char a; int b; char c; }    sizeof = 12</text>
+<rect x='90' y='90' width='60' height='44' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='cell' x='120' y='118'>a</text>
+<rect x='150' y='90' width='180' height='44' fill='#eeeeee' stroke='#9aa0a6' stroke-width='1.5'/>
+<text class='pad' x='240' y='117'>填充 3</text>
+<rect x='330' y='90' width='240' height='44' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='cell' x='450' y='118'>b（int，4 字节）</text>
+<rect x='570' y='90' width='60' height='44' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='cell' x='600' y='118'>c</text>
+<rect x='630' y='90' width='180' height='44' fill='#eeeeee' stroke='#9aa0a6' stroke-width='1.5'/>
+<text class='pad' x='720' y='117'>填充 3</text>
+<text class='off' x='90' y='154'>0</text>
+<text class='off' x='150' y='154'>1</text>
+<text class='off' x='330' y='154'>4</text>
+<text class='off' x='570' y='154'>8</text>
+<text class='off' x='630' y='154'>9</text>
+<text class='off' x='810' y='154'>12</text>
+
+<text class='ti' x='30' y='204'>Packed { int b; char a; char c; }    sizeof = 8</text>
+<rect x='90' y='218' width='240' height='44' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='cell' x='210' y='246'>b（int，4 字节）</text>
+<rect x='330' y='218' width='60' height='44' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='cell' x='360' y='246'>a</text>
+<rect x='390' y='218' width='60' height='44' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='cell' x='420' y='246'>c</text>
+<rect x='450' y='218' width='120' height='44' fill='#eeeeee' stroke='#9aa0a6' stroke-width='1.5'/>
+<text class='pad' x='510' y='245'>填充 2</text>
+<text class='off' x='90' y='282'>0</text>
+<text class='off' x='330' y='282'>4</text>
+<text class='off' x='390' y='282'>5</text>
+<text class='off' x='450' y='282'>6</text>
+<text class='off' x='570' y='282'>8</text>
+
+<text class='n' x='450' y='320'>Padded：a 后面补 3 字节，让 b 对齐到 4 的倍数；c 后面再补 3 字节，凑成 4 的倍数，共 12</text>
+<text class='n' x='450' y='342'>Packed：把小的成员放在一起，只在最后补 2 字节，共 8，比 Padded 少 4 字节</text>
+</svg>

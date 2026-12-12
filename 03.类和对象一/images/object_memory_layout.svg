@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='470' viewBox='0 0 900 470' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.ti{font-size:16px;font-weight:bold;fill:#202124}.mono{font-family:Consolas,Courier New,monospace;font-size:15px;fill:#202124}.c{font-size:13px;fill:#5f6368}.s{font-size:12px;text-anchor:middle}.off{font-size:11px;text-anchor:middle;fill:#5f6368}</style>
+<rect width='900' height='470' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>对象只存成员变量，成员方法全类共享一份</text>
+
+<text class='ti' x='30' y='70'>内存里的对象：每个对象一份成员变量</text>
+<text class='ti' x='420' y='70'>代码段 .text：只有一份</text>
+
+<rect x='30' y='84' width='240' height='64' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='mono' x='44' y='108'>Person p1</text>
+<text class='c' x='44' y='132'>mName   mAge   mSex</text>
+<rect x='30' y='168' width='240' height='64' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='mono' x='44' y='192'>Person p2</text>
+<text class='c' x='44' y='216'>mName   mAge   mSex</text>
+
+<rect x='420' y='84' width='450' height='148' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<rect x='440' y='100' width='190' height='34' rx='6' fill='#ffffff' stroke='#555'/><text class='mono' x='535' y='122' text-anchor='middle'>Person::sing()</text>
+<rect x='650' y='100' width='200' height='34' rx='6' fill='#ffffff' stroke='#555'/><text class='mono' x='750' y='122' text-anchor='middle'>Person::dance()</text>
+<rect x='440' y='146' width='190' height='34' rx='6' fill='#ffffff' stroke='#555'/><text class='mono' x='535' y='168' text-anchor='middle'>Person::jump()</text>
+<rect x='650' y='146' width='200' height='34' rx='6' fill='#ffffff' stroke='#555'/><text class='mono' x='750' y='168' text-anchor='middle'>Person::run()</text>
+<text class='c' x='440' y='210'>每个函数只有一份指令，所有 Person 对象共用</text>
+
+<line x1='270' y1='116' x2='418' y2='126' stroke='#555' stroke-width='1.5' stroke-dasharray='5 4' marker-end='url(#arrK)'/>
+<line x1='270' y1='200' x2='418' y2='180' stroke='#555' stroke-width='1.5' stroke-dasharray='5 4' marker-end='url(#arrK)'/>
+<text class='c' x='344' y='160' text-anchor='middle'>调用同一份</text>
+
+<text class='ti' x='30' y='282'>sizeof(Person) = 60 的内存布局（单位：字节）</text>
+<rect x='50' y='300' width='667' height='40' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text x='383' y='326' text-anchor='middle' font-size='14' fill='#202124'>mName[50]</text>
+<rect x='717' y='300' width='27' height='40' fill='#eeeeee' stroke='#9aa0a6' stroke-width='1.5'/>
+<rect x='744' y='300' width='53' height='40' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='770' y='325' text-anchor='middle' font-size='13' fill='#202124'>mAge</text>
+<rect x='797' y='300' width='13' height='40' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<rect x='810' y='300' width='40' height='40' fill='#eeeeee' stroke='#9aa0a6' stroke-width='1.5'/>
+<text class='s' x='803' y='292' fill='#b45f00'>mSex</text>
+<text class='s' x='730' y='362' fill='#5f6368'>填充 2</text>
+<text class='s' x='830' y='362' fill='#5f6368'>填充 3</text>
+<text class='off' x='50' y='384'>0</text>
+<text class='off' x='717' y='384'>50</text>
+<text class='off' x='744' y='384'>52</text>
+<text class='off' x='797' y='384'>56</text>
+<text class='off' x='850' y='384'>60</text>
+
+<text x='450' y='420' text-anchor='middle' font-size='13' fill='#5f6368'>mName 占 50 字节，后面补 2 字节，让 mAge 对齐到 4 的倍数（偏移 52）</text>
+<text x='450' y='442' text-anchor='middle' font-size='13' fill='#5f6368'>mSex 占 1 字节，整个对象大小再补成 4 的倍数：52 + 4 + 4 = 60</text>
+</svg>

@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='400' viewBox='0 0 900 400' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrB' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1a73e8'/></marker>
+<marker id='arrO' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#e37400'/></marker>
+<marker id='arrG' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1e8e3e'/></marker>
+</defs>
+<style>.code{font-family:Consolas,Courier New,monospace;font-size:17px;text-anchor:middle;fill:#202124}.sub{font-size:13px;text-anchor:middle;fill:#5f6368}.hd{font-size:15px;font-weight:bold;text-anchor:middle;fill:#5f6368}.lbl{font-size:13px;text-anchor:middle}</style>
+<rect width='900' height='400' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>函数重载：编译器根据实参选择函数</text>
+<text class='hd' x='170' y='72'>调用</text>
+<text class='hd' x='720' y='72'>候选函数（同名 add）</text>
+
+<rect x='40' y='90' width='260' height='70' rx='8' fill='#ffffff' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='code' x='170' y='122'>add(1, 2);</text><text class='sub' x='170' y='144'>实参：int, int</text>
+<line x1='300' y1='125' x2='578' y2='125' stroke='#1a73e8' stroke-width='2' marker-end='url(#arrB)'/>
+<text class='lbl' x='440' y='117' fill='#1a73e8'>2 个 int</text>
+<rect x='580' y='90' width='280' height='70' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='code' x='720' y='122'>int add(int, int)</text><text class='sub' x='720' y='144'>第 1 个函数</text>
+
+<rect x='40' y='190' width='260' height='70' rx='8' fill='#ffffff' stroke='#e37400' stroke-width='1.5'/>
+<text class='code' x='170' y='222'>add(1.5, 2.5);</text><text class='sub' x='170' y='244'>实参：double, double</text>
+<line x1='300' y1='225' x2='578' y2='225' stroke='#e37400' stroke-width='2' marker-end='url(#arrO)'/>
+<text class='lbl' x='440' y='217' fill='#e37400'>2 个 double</text>
+<rect x='580' y='190' width='280' height='70' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='code' x='720' y='222'>double add(double, double)</text><text class='sub' x='720' y='244'>第 2 个函数</text>
+
+<rect x='40' y='290' width='260' height='70' rx='8' fill='#ffffff' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='code' x='170' y='322'>add(1, 2, 3);</text><text class='sub' x='170' y='344'>实参：int, int, int</text>
+<line x1='300' y1='325' x2='578' y2='325' stroke='#1e8e3e' stroke-width='2' marker-end='url(#arrG)'/>
+<text class='lbl' x='440' y='317' fill='#1e8e3e'>3 个 int</text>
+<rect x='580' y='290' width='280' height='70' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='code' x='720' y='322'>int add(int, int, int)</text><text class='sub' x='720' y='344'>第 3 个函数</text>
+
+<text x='450' y='386' text-anchor='middle' font-size='14' fill='#5f6368'>三个函数同名、参数列表不同，调用时由编译器按实参的个数和类型自动选择</text>
+</svg>

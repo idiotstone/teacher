@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='410' viewBox='0 0 900 410' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrG' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1e8e3e'/></marker>
+</defs>
+<style>.panel{fill:#fafafa;stroke:#d0d0d0}.ti{font-size:16px;font-weight:bold}.c{font-size:13px;fill:#5f6368}.cm{font-size:13px;text-anchor:middle;fill:#5f6368}.mono{font-family:Consolas,Courier New,monospace;font-size:16px;fill:#202124}.mc{font-family:Consolas,Courier New,monospace;font-size:16px;text-anchor:middle;fill:#202124}.hd{font-size:14px;font-weight:bold;text-anchor:middle;fill:#202124}</style>
+<rect width='900' height='410' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>namespace：给名字加一层“姓氏”</text>
+
+<rect class='panel' x='20' y='60' width='420' height='330' rx='10'/>
+<text class='ti' x='36' y='88' fill='#c5221f'>C：所有全局名字共用一张表</text>
+<rect x='50' y='104' width='360' height='146' rx='8' fill='#ffffff' stroke='#5f6368' stroke-width='1.5'/>
+<text class='hd' x='230' y='126'>全局名字表</text>
+<rect x='70' y='138' width='320' height='42' rx='6' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/><text class='mono' x='86' y='165'>print</text><text class='c' x='390' y='165' text-anchor='end' style='text-anchor:end'>来自 liba.c</text>
+<rect x='70' y='192' width='320' height='42' rx='6' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/><text class='mono' x='86' y='219'>print</text><text class='c' x='390' y='219' style='text-anchor:end'>来自 libb.c</text>
+<rect x='50' y='264' width='360' height='44' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text x='230' y='292' text-anchor='middle' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='bold' fill='#c5221f'>链接：multiple definition of 'print'</text>
+<text class='cm' x='230' y='338'>C 里的绕法：手动加前缀，如 liba_print、libb_print</text>
+<text class='cm' x='230' y='360'>名字又长又难看，全靠大家自觉</text>
+
+<rect class='panel' x='460' y='60' width='420' height='330' rx='10'/>
+<text class='ti' x='476' y='88' fill='#137333'>C++：每个 namespace 是一张独立的表</text>
+<rect x='480' y='104' width='180' height='110' rx='8' fill='#ffffff' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='hd' x='570' y='126'>namespace A</text>
+<rect x='496' y='142' width='148' height='42' rx='6' fill='#e6f4ea' stroke='#1e8e3e'/><text class='mc' x='570' y='169'>print</text>
+<rect x='680' y='104' width='180' height='110' rx='8' fill='#ffffff' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='hd' x='770' y='126'>namespace B</text>
+<rect x='696' y='142' width='148' height='42' rx='6' fill='#e6f4ea' stroke='#1e8e3e'/><text class='mc' x='770' y='169'>print</text>
+<rect x='495' y='254' width='150' height='40' rx='8' fill='#ffffff' stroke='#555' stroke-width='1.5'/><text class='mc' x='570' y='279'>A::print();</text>
+<rect x='695' y='254' width='150' height='40' rx='8' fill='#ffffff' stroke='#555' stroke-width='1.5'/><text class='mc' x='770' y='279'>B::print();</text>
+<line x1='570' y1='254' x2='570' y2='216' stroke='#1e8e3e' stroke-width='2' marker-end='url(#arrG)'/>
+<line x1='770' y1='254' x2='770' y2='216' stroke='#1e8e3e' stroke-width='2' marker-end='url(#arrG)'/>
+<text class='cm' x='670' y='326'>:: 叫作用域运算符，意思是“到某某空间里去找”</text>
+<text class='cm' x='670' y='350'>A::print 和 B::print 是两个不同的函数，不冲突</text>
+</svg>

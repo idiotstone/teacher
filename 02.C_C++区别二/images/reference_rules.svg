@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='400' viewBox='0 0 900 400' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrG' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1e8e3e'/></marker>
+</defs>
+<style>.panel{fill:#fafafa;stroke:#d0d0d0}.ti{font-size:16px;font-weight:bold;fill:#202124}.c{font-size:13px;fill:#5f6368}.bad{font-size:13px;fill:#c5221f}.good{font-size:13px;fill:#137333}.lbR{font-size:12px;font-weight:bold;fill:#c5221f}.lbG{font-size:12px;font-weight:bold;fill:#137333}.code{font-family:Consolas,Courier New,monospace;font-size:16px;fill:#202124}.mini{font-family:Consolas,Courier New,monospace;font-size:12px;text-anchor:middle;fill:#202124}</style>
+<rect width='900' height='400' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>引用的三条规则</text>
+
+<rect class='panel' x='20' y='60' width='280' height='320' rx='10'/>
+<text class='ti' x='36' y='90'>1. 必须初始化</text><text class='c' x='36' y='114'>声明时就要绑定到一个对象</text>
+<rect x='36' y='130' width='248' height='80' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text class='lbR' x='50' y='150'>错误写法</text><text class='code' x='50' y='176'>int &amp;r1;</text><text class='bad' x='50' y='198'>编译报错：没有初始化</text>
+<rect x='36' y='230' width='248' height='130' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='lbG' x='50' y='250'>正确写法</text><text class='code' x='50' y='276'>int &amp;r = a;</text><text class='good' x='50' y='300'>声明时就绑定到 a</text>
+
+<rect class='panel' x='310' y='60' width='280' height='320' rx='10'/>
+<text class='ti' x='326' y='90'>2. 不能改绑</text><text class='c' x='326' y='114'>绑定之后一直是同一个对象的别名</text>
+<rect x='326' y='130' width='248' height='80' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text class='lbR' x='340' y='150'>错误写法</text><text class='code' x='340' y='176'>&amp;r = b;</text><text class='bad' x='340' y='198'>编译报错：&amp;r 不是左值</text>
+<rect x='326' y='230' width='248' height='130' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='lbG' x='340' y='250'>合法写法</text><text class='code' x='340' y='276'>r = b;</text>
+<text class='good' x='340' y='298'>把 b 的值赋给 a，不是改绑</text><text class='good' x='340' y='316'>r 仍是 a 的别名</text>
+<rect x='340' y='328' width='34' height='24' rx='12' fill='#fef3e0' stroke='#e37400'/><text class='mini' x='357' y='344' fill='#e37400'>r</text>
+<line x1='376' y1='340' x2='402' y2='340' stroke='#1e8e3e' stroke-width='2' marker-end='url(#arrG)'/>
+<rect x='404' y='328' width='60' height='24' rx='5' fill='#ffffff' stroke='#555'/><text class='mini' x='434' y='344'>a = 2</text>
+<rect x='500' y='328' width='60' height='24' rx='5' fill='#ffffff' stroke='#9aa0a6'/><text class='mini' x='530' y='344' style='fill:#80868b'>b = 2</text>
+
+<rect class='panel' x='600' y='60' width='280' height='320' rx='10'/>
+<text class='ti' x='616' y='90'>3. 没有空引用</text><text class='c' x='616' y='114'>必须绑定到真实存在的对象</text>
+<rect x='616' y='130' width='248' height='80' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text class='lbR' x='630' y='150'>错误写法</text><text class='code' x='630' y='176' style='font-size:15px'>int &amp;r3 = nullptr;</text><text class='bad' x='630' y='198'>编译报错：不能绑定 nullptr</text>
+<rect x='616' y='230' width='248' height='130' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='lbG' x='630' y='250'>正确写法</text><text class='code' x='630' y='276'>int &amp;r = a;</text>
+<text class='good' x='630' y='300'>绑定到真实存在的对象</text><text class='good' x='630' y='318'>没有和 nullptr 对应的引用</text>
+</svg>

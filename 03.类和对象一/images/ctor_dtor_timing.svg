@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='400' viewBox='0 0 900 400' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.ti{font-size:16px;font-weight:bold;fill:#202124}.mono{font-family:Consolas,Courier New,monospace;font-size:13px;fill:#202124;text-anchor:middle}.g{font-size:14px;font-weight:bold;text-anchor:middle;fill:#137333}.o{font-size:14px;font-weight:bold;text-anchor:middle;fill:#b45f00}.c{font-size:13px;fill:#5f6368}</style>
+<rect width='900' height='400' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>构造函数和析构函数：由编译器在固定时机自动调用</text>
+
+<text class='ti' x='30' y='70'>栈对象</text>
+<rect x='30' y='84' width='150' height='52' rx='8' fill='#fafafa' stroke='#5f6368' stroke-width='1.5'/><text class='mono' x='105' y='115'>Person p1(...);</text>
+<rect x='202' y='84' width='150' height='52' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/><text class='g' x='277' y='106'>自动调用</text><text class='g' x='277' y='126'>构造函数</text>
+<rect x='374' y='84' width='150' height='52' rx='8' fill='#fafafa' stroke='#5f6368' stroke-width='1.5'/><text class='mono' x='449' y='115'>p1.show();</text>
+<rect x='546' y='84' width='150' height='52' rx='8' fill='#fafafa' stroke='#5f6368' stroke-width='1.5'/><text class='mono' x='621' y='115'>} 出作用域</text>
+<rect x='718' y='84' width='150' height='52' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/><text class='o' x='793' y='106'>自动调用</text><text class='o' x='793' y='126'>析构函数</text>
+<line x1='180' y1='110' x2='200' y2='110' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='352' y1='110' x2='372' y2='110' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='524' y1='110' x2='544' y2='110' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='696' y1='110' x2='716' y2='110' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+
+<text class='ti' x='30' y='190'>堆对象</text>
+<rect x='30' y='204' width='150' height='52' rx='8' fill='#fafafa' stroke='#5f6368' stroke-width='1.5'/><text class='mono' x='105' y='235'>new Person(...);</text>
+<rect x='202' y='204' width='150' height='52' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/><text class='g' x='277' y='226'>自动调用</text><text class='g' x='277' y='246'>构造函数</text>
+<rect x='374' y='204' width='150' height='52' rx='8' fill='#fafafa' stroke='#5f6368' stroke-width='1.5'/><text class='mono' x='449' y='235'>p2-&gt;show();</text>
+<rect x='546' y='204' width='150' height='52' rx='8' fill='#fafafa' stroke='#5f6368' stroke-width='1.5'/><text class='mono' x='621' y='235'>delete p2;</text>
+<rect x='718' y='204' width='150' height='52' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/><text class='o' x='793' y='226'>自动调用</text><text class='o' x='793' y='246'>析构函数</text>
+<line x1='180' y1='230' x2='200' y2='230' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='352' y1='230' x2='372' y2='230' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='524' y1='230' x2='544' y2='230' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='696' y1='230' x2='716' y2='230' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+
+<rect x='30' y='290' width='840' height='90' rx='8' fill='#fafafa' stroke='#d0d0d0'/>
+<text x='50' y='316' font-size='14' font-weight='bold' fill='#c5221f'>忘记 delete p2：析构函数不会被调用，mpName 指向的堆内存就泄漏了</text>
+<text class='c' x='50' y='342'>构造函数：名字和类名相同，没有返回值，可以重载</text>
+<text class='c' x='50' y='364'>析构函数：名字是 ~ 加类名，没有返回值，没有参数，只能有一个</text>
+</svg>

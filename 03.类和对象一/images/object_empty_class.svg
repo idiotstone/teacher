@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='330' viewBox='0 0 900 330' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<style>.ti{font-size:16px;font-weight:bold;fill:#202124}.mono{font-family:Consolas,Courier New,monospace;font-size:15px;fill:#202124}.c{font-size:13px;fill:#5f6368}.off{font-size:12px;text-anchor:middle;fill:#5f6368}</style>
+<rect width='900' height='330' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>没有成员变量的类，对象也占 1 字节</text>
+
+<text class='ti' x='30' y='72'>实际：每个对象至少占 1 字节</text>
+<rect x='60' y='92' width='60' height='50' fill='#eeeeee' stroke='#9aa0a6' stroke-width='1.5'/>
+<text class='mono' x='90' y='123' text-anchor='middle'>a</text>
+<rect x='120' y='92' width='60' height='50' fill='#eeeeee' stroke='#9aa0a6' stroke-width='1.5'/>
+<text class='mono' x='150' y='123' text-anchor='middle'>b</text>
+<text class='off' x='90' y='162'>&amp;a</text>
+<text class='off' x='150' y='162'>&amp;b</text>
+<text class='c' x='60' y='190'>占位 1 字节，里面没有数据</text>
+<text class='c' x='60' y='210'>&amp;a 不等于 &amp;b，能区分不同的对象</text>
+
+<text class='ti' x='470' y='72' style='fill:#d93025'>如果是 0 字节（C++ 不允许）</text>
+<text class='mono' x='560' y='94' text-anchor='middle'>a  b</text>
+<line x1='560' y1='100' x2='560' y2='146' stroke='#d93025' stroke-width='2' stroke-dasharray='5 4'/>
+<text class='c' x='470' y='190' style='fill:#d93025'>大小为 0，a 和 b 落在同一个地址：&amp;a 等于 &amp;b</text>
+<text class='c' x='470' y='210' style='fill:#d93025'>无法区分，所以规定对象至少占 1 字节</text>
+
+<rect x='30' y='232' width='840' height='76' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='c' x='44' y='253'>代码段 .text：OnlyMethods 的成员方法放在这里，不在对象里，所以不占对象的空间</text>
+<rect x='44' y='264' width='190' height='30' rx='6' fill='#ffffff' stroke='#555'/>
+<text class='mono' x='139' y='284' text-anchor='middle'>OnlyMethods::f()</text>
+<rect x='246' y='264' width='190' height='30' rx='6' fill='#ffffff' stroke='#555'/>
+<text class='mono' x='341' y='284' text-anchor='middle'>OnlyMethods::g()</text>
+</svg>

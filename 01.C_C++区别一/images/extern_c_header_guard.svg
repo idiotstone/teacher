@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='410' viewBox='0 0 900 410' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.code{font-family:Consolas,Courier New,monospace;font-size:15px;fill:#202124}.t{font-size:16px;font-weight:bold;text-anchor:middle;fill:#202124}.c{font-size:13px;text-anchor:middle;fill:#5f6368}.m{font-family:Consolas,Courier New,monospace;font-size:14px;text-anchor:middle;fill:#202124}</style>
+<rect width='900' height='410' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>同一份头文件，C 和 C++ 编译器看到的内容不同</text>
+
+<rect x='40' y='70' width='320' height='260' rx='8' fill='#fafafa' stroke='#5f6368' stroke-width='1.5'/>
+<text x='56' y='92' font-size='15' font-weight='bold' fill='#202124'>mylib.h</text>
+<rect x='52' y='119' width='296' height='22' rx='3' fill='#fef3e0'/>
+<rect x='52' y='263' width='296' height='22' rx='3' fill='#fef3e0'/>
+<text class='code' x='60' y='112'>#ifdef __cplusplus</text>
+<text class='code' x='60' y='136'>extern "C" {</text>
+<text class='code' x='60' y='160'>#endif</text>
+<text class='code' x='60' y='208'>int add(int a, int b);</text>
+<text class='code' x='60' y='256'>#ifdef __cplusplus</text>
+<text class='code' x='60' y='280'>}</text>
+<text class='code' x='60' y='304'>#endif</text>
+<rect x='40' y='345' width='16' height='16' rx='3' fill='#fef3e0' stroke='#e37400'/><text x='62' y='358' font-size='13' fill='#5f6368'>只有 C++ 编译器会保留的部分</text>
+
+<line x1='360' y1='150' x2='518' y2='130' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='360' y1='250' x2='518' y2='270' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+
+<rect x='520' y='70' width='340' height='120' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='t' x='690' y='100'>C 编译器（gcc）</text>
+<text class='c' x='690' y='124'>没定义 __cplusplus：extern "C" 被跳过</text>
+<text class='m' x='690' y='160'>int add(int a, int b);</text>
+
+<rect x='520' y='210' width='340' height='120' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='t' x='690' y='240'>C++ 编译器（g++）</text>
+<text class='c' x='690' y='264'>定义了 __cplusplus：保留 extern "C"</text>
+<text class='m' x='690' y='300' style='font-size:13px'>extern "C" { int add(int a, int b); }</text>
+
+<text x='450' y='392' text-anchor='middle' font-size='14' fill='#5f6368'>C 编译器不认识 extern "C"，所以用 __cplusplus 判断，只有 C++ 编译器才看到它</text>
+</svg>

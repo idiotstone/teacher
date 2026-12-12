@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='440' viewBox='0 0 900 440' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.code{font-family:Consolas,Courier New,monospace;font-size:17px;fill:#202124}.row{font-size:14px;fill:#202124}.sub{font-size:13px;text-anchor:middle;fill:#5f6368}.ok{font-size:13px;text-anchor:middle;fill:#137333}.bad{font-size:13px;text-anchor:middle;fill:#c5221f}</style>
+<rect width='900' height='440' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>调用有二义性：add(1, 2.5)</text>
+
+<rect x='40' y='155' width='220' height='70' rx='8' fill='#ffffff' stroke='#555' stroke-width='1.5'/>
+<text x='150' y='187' text-anchor='middle' font-family='Consolas,Courier New,monospace' font-size='18' fill='#202124'>add(1, 2.5);</text>
+<text class='sub' x='150' y='210'>实参：int, double</text>
+<line x1='260' y1='190' x2='418' y2='115' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='260' y1='190' x2='418' y2='265' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+
+<rect x='420' y='50' width='440' height='130' rx='10' fill='#fafafa' stroke='#d0d0d0'/>
+<text class='code' x='440' y='80'>候选 A：add(int, int)</text>
+<text class='row' x='440' y='115'>实参 1 → int</text>
+<rect x='650' y='96' width='190' height='26' rx='13' fill='#e6f4ea' stroke='#1e8e3e'/><text class='ok' x='745' y='114'>类型匹配</text>
+<text class='row' x='440' y='153'>实参 2.5 → int</text>
+<rect x='650' y='134' width='190' height='26' rx='13' fill='#fce8e6' stroke='#d93025'/><text class='bad' x='745' y='152'>需要 double → int 转换</text>
+
+<rect x='420' y='200' width='440' height='130' rx='10' fill='#fafafa' stroke='#d0d0d0'/>
+<text class='code' x='440' y='230'>候选 B：add(double, double)</text>
+<text class='row' x='440' y='265'>实参 1 → double</text>
+<rect x='650' y='246' width='190' height='26' rx='13' fill='#fce8e6' stroke='#d93025'/><text class='bad' x='745' y='264'>需要 int → double 转换</text>
+<text class='row' x='440' y='303'>实参 2.5 → double</text>
+<rect x='650' y='284' width='190' height='26' rx='13' fill='#e6f4ea' stroke='#1e8e3e'/><text class='ok' x='745' y='302'>类型匹配</text>
+
+<rect x='40' y='355' width='820' height='62' rx='10' fill='#fce8e6' stroke='#d93025'/>
+<text x='450' y='381' text-anchor='middle' font-size='15' font-weight='bold' fill='#c5221f'>两个候选各有一个实参要转换，谁都不比对方更合适：二义性，编译报错</text>
+<text x='450' y='403' text-anchor='middle' font-family='Consolas,Courier New,monospace' font-size='13' fill='#5f6368'>error: call of overloaded 'add(int, double)' is ambiguous</text>
+</svg>
