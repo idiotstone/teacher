@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='400' viewBox='0 0 900 400' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<style>.panel{fill:#fafafa;stroke:#d0d0d0}.ti{font-size:15px;font-weight:bold;fill:#202124}.mono{font-family:Consolas,Courier New,monospace;font-size:12px;fill:#202124}.c{font-size:12px;fill:#5f6368}.ok{font-size:15px;font-weight:bold;text-anchor:middle;fill:#137333}.err{font-size:15px;font-weight:bold;text-anchor:middle;fill:#c5221f}</style>
+<rect width='900' height='400' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>默认构造函数：写了构造函数，编译器就不再替你生成</text>
+
+<rect class='panel' x='20' y='64' width='270' height='236' rx='10'/>
+<text class='ti' x='36' y='90'>1. 没写任何构造函数</text>
+<rect x='35' y='104' width='240' height='100' rx='6' fill='#ffffff' stroke='#d0d0d0'/>
+<text class='mono' x='47' y='128'>class Person {};</text>
+<text class='mono' x='47' y='152'>Person p;</text>
+<rect x='65' y='218' width='180' height='32' rx='16' fill='#e6f4ea' stroke='#1e8e3e'/><text class='ok' x='155' y='240'>编译通过</text>
+<text class='c' x='36' y='272'>编译器自动生成一个</text>
+<text class='c' x='36' y='290'>什么都不做的默认构造函数</text>
+
+<rect class='panel' x='315' y='64' width='270' height='236' rx='10'/>
+<text class='ti' x='331' y='90'>2. 只写了带参构造函数</text>
+<rect x='330' y='104' width='240' height='100' rx='6' fill='#ffffff' stroke='#d0d0d0'/>
+<text class='mono' x='342' y='128'>Person(const char*, int, char)</text>
+<text class='mono' x='342' y='152'>Person p3;</text>
+<rect x='360' y='218' width='180' height='32' rx='16' fill='#fce8e6' stroke='#d93025'/><text class='err' x='450' y='240'>编译报错</text>
+<text class='c' x='331' y='272'>写了任何构造函数之后</text>
+<text class='c' x='331' y='290'>编译器不再生成默认构造函数</text>
+
+<rect class='panel' x='610' y='64' width='270' height='236' rx='10'/>
+<text class='ti' x='626' y='90'>3. 再补一个默认构造函数</text>
+<rect x='625' y='104' width='240' height='100' rx='6' fill='#ffffff' stroke='#d0d0d0'/>
+<text class='mono' x='637' y='128'>Person() = default;</text>
+<text class='mono' x='637' y='152'>Person(const char*, int, char)</text>
+<text class='mono' x='637' y='176'>Person p3;</text>
+<rect x='655' y='218' width='180' height='32' rx='16' fill='#e6f4ea' stroke='#1e8e3e'/><text class='ok' x='745' y='240'>编译通过</text>
+<text class='c' x='626' y='272'>自己写 Person() {}，或者</text>
+<text class='c' x='626' y='290'>用 = default 让编译器生成</text>
+
+<text x='450' y='338' text-anchor='middle' font-size='14' font-weight='bold' fill='#c5221f'>注意：Person() {} 不会初始化 mpName，析构时 delete[] 会作用在随机地址上</text>
+<text x='450' y='364' text-anchor='middle' font-size='13' fill='#5f6368'>解决：给成员变量写初始值，如 char *mpName = nullptr;，再用 Person() = default;</text>
+</svg>

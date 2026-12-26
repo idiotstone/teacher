@@ -1,23 +1,31 @@
+// Two namespaces each define a function named print. No conflict.
+//
+// Compile and run:
+//   g++ namespace_demo.cpp -o namespace_demo
+//   ./namespace_demo
+//
+// Expected output:
+//   A::print
+//   B::print
 #include <iostream>
-#include <string>
 
-namespace MyNameSpace {
-    int g_data = 10;
-    int sum(int a, int b) { return a + b; }
+namespace A {
+void print()
+{
+    std::cout << "A::print" << std::endl;
 }
+} // namespace A
 
-int main() {
-    std::cout << MyNameSpace::g_data << ' '
-              << MyNameSpace::sum(10, 20) << '\n';
-    {
-        using std::cout;
-        using std::string;
-        string word = "hello";
-        cout << word << '\n';
-    }
-    {
-        using namespace std;
-        string word = "world";
-        cout << word << '\n';
-    }
+namespace B {
+void print()
+{
+    std::cout << "B::print" << std::endl;
+}
+} // namespace B
+
+int main()
+{
+    A::print();   // call print in namespace A
+    B::print();   // call print in namespace B
+    return 0;
 }

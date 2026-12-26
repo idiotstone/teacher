@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='480' viewBox='0 0 900 480' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.panel{fill:#fafafa;stroke:#d0d0d0}.t{font-size:14px;font-weight:bold;text-anchor:middle;fill:#202124}.c{font-size:12px;text-anchor:middle;fill:#5f6368}.m{font-family:Consolas,Courier New,monospace;font-size:13px;text-anchor:middle;fill:#202124}</style>
+<rect width='900' height='480' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>C99：头文件里的 inline 只是“内联定义”</text>
+
+<rect class='panel' x='20' y='60' width='420' height='385' rx='10'/>
+<text x='36' y='88' font-size='16' font-weight='bold' fill='#c5221f'>没有外部定义：-O0 下链接失败</text>
+<rect x='60' y='100' width='340' height='60' rx='8' fill='#ffffff' stroke='#5f6368' stroke-width='1.5'/>
+<text class='t' x='230' y='122'>inline_c.h</text><text class='m' x='230' y='146'>inline int twice(int x) {...}</text>
+<text class='c' x='230' y='178'>只是内联定义，不提供可供链接的外部定义</text>
+<line x1='230' y1='186' x2='230' y2='206' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<rect x='60' y='208' width='340' height='50' rx='8' fill='#ffffff' stroke='#5f6368' stroke-width='1.5'/>
+<text class='t' x='230' y='230'>inline_c_main.c</text><text class='c' x='230' y='248'>#include 头文件，调用 twice(3)</text>
+<line x1='230' y1='258' x2='230' y2='280' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<rect x='60' y='282' width='340' height='56' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='t' x='230' y='304'>inline_c_main.o（-O0，没有内联）</text><text class='c' x='230' y='326'>U twice：只有引用，没有定义</text>
+<line x1='230' y1='338' x2='230' y2='360' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<rect x='60' y='362' width='340' height='62' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text x='230' y='388' text-anchor='middle' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='bold' fill='#c5221f'>undefined reference to `twice'</text>
+<text class='c' x='230' y='410'>没有任何文件提供 twice 的外部定义</text>
+
+<rect class='panel' x='460' y='60' width='420' height='385' rx='10'/>
+<text x='476' y='88' font-size='16' font-weight='bold' fill='#137333'>再提供一个外部定义：链接成功</text>
+<rect x='500' y='100' width='340' height='60' rx='8' fill='#ffffff' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='t' x='670' y='122'>inline_c_def.c</text><text class='m' x='670' y='146'>extern inline int twice(int x);</text>
+<text class='c' x='670' y='178'>带 extern 的声明，把内联定义变成外部定义</text>
+<line x1='580' y1='186' x2='580' y2='236' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<rect x='500' y='238' width='160' height='70' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='t' x='580' y='264'>inline_c_def.o</text><text class='c' x='580' y='288'>T twice：有定义</text>
+<text class='c' x='760' y='226'>（同左边）</text>
+<rect x='680' y='238' width='160' height='70' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='t' x='760' y='264'>inline_c_main.o</text><text class='c' x='760' y='288'>U twice：只有引用</text>
+<line x1='580' y1='308' x2='630' y2='360' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='760' y1='308' x2='710' y2='360' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<rect x='500' y='362' width='340' height='62' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='670' y='388' text-anchor='middle' font-size='15' font-weight='bold' fill='#137333'>链接成功：twice(3) = 6</text>
+<text class='c' x='670' y='410'>U twice 找到了 T twice</text>
+
+<text x='450' y='468' text-anchor='middle' font-size='13' fill='#5f6368'>验证时加 -O0，避免编译器把调用内联掉而掩盖问题</text>
+</svg>

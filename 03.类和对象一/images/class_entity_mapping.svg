@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='450' viewBox='0 0 900 450' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.panel{fill:#fafafa;stroke:#d0d0d0}.ti{font-size:16px;font-weight:bold;fill:#202124}.mono{font-family:Consolas,Courier New,monospace;font-size:15px;fill:#202124}.c{font-size:13px;fill:#5f6368}.b{font-size:16px;font-weight:bold}</style>
+<rect width='900' height='450' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>实体和类：属性变成成员变量，行为变成成员方法</text>
+
+<rect class='panel' x='20' y='60' width='330' height='340' rx='10'/>
+<text class='ti' x='36' y='88'>现实世界的实体：人</text>
+<rect x='40' y='110' width='290' height='100' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='b' x='56' y='140' fill='#b45f00'>行为</text>
+<text class='c' x='56' y='166'>唱歌、跳舞、跑步、跳跃</text>
+<text class='c' x='56' y='188'>人能做的动作</text>
+<rect x='40' y='240' width='290' height='100' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='b' x='56' y='270' fill='#1a73e8'>属性</text>
+<text class='c' x='56' y='296'>姓名、年龄、性别</text>
+<text class='c' x='56' y='318'>描述人的基本信息</text>
+
+<rect class='panel' x='450' y='60' width='430' height='340' rx='10'/>
+<text class='ti' x='466' y='88'>C++ 的类 Person</text>
+<text class='mono' x='470' y='116'>class Person</text>
+<text class='mono' x='470' y='136'>{</text>
+<text class='mono' x='470' y='156'>public:</text>
+<rect x='470' y='164' width='390' height='84' rx='6' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='mono' x='486' y='186'>void sing();   void dance();</text>
+<text class='mono' x='486' y='206'>void jump();   void run();</text>
+<text x='486' y='236' font-size='12' fill='#b45f00'>成员方法（成员函数）</text>
+<text class='mono' x='470' y='268'>private:</text>
+<rect x='470' y='276' width='390' height='92' rx='6' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='mono' x='486' y='298'>char mName[NAME_LEN];</text>
+<text class='mono' x='486' y='318'>int mAge;</text>
+<text class='mono' x='486' y='338'>char mSex;</text>
+<text x='486' y='359' font-size='12' fill='#1a73e8'>成员变量</text>
+<text class='mono' x='470' y='390'>};</text>
+
+<line x1='330' y1='160' x2='468' y2='206' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='330' y1='290' x2='468' y2='322' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+
+<text x='450' y='430' text-anchor='middle' font-size='14' fill='#5f6368'>类的结尾要写分号；常见写法是成员方法在前、成员变量在后</text>
+</svg>

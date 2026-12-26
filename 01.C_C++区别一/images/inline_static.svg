@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='410' viewBox='0 0 900 410' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.t{font-size:14px;font-weight:bold;text-anchor:middle;fill:#202124}.c{font-size:12px;text-anchor:middle;fill:#5f6368}.m{font-family:Consolas,Courier New,monospace;font-size:13px;text-anchor:middle;fill:#202124}</style>
+<rect width='900' height='410' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>写 C 代码时：static inline，每个文件一份私有副本</text>
+
+<rect x='240' y='70' width='420' height='60' rx='8' fill='#ffffff' stroke='#5f6368' stroke-width='1.5'/>
+<text class='t' x='450' y='92'>inline_c.h</text><text class='m' x='450' y='116'>static inline int twice(int x) { return x * 2; }</text>
+<line x1='380' y1='130' x2='290' y2='158' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='520' y1='130' x2='610' y2='158' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+
+<rect x='120' y='160' width='250' height='50' rx='8' fill='#ffffff' stroke='#5f6368' stroke-width='1.5'/><text class='t' x='245' y='182'>a.c</text><text class='c' x='245' y='200'>#include 头文件</text>
+<rect x='530' y='160' width='250' height='50' rx='8' fill='#ffffff' stroke='#5f6368' stroke-width='1.5'/><text class='t' x='655' y='182'>b.c</text><text class='c' x='655' y='200'>#include 头文件</text>
+<line x1='245' y1='210' x2='245' y2='238' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='655' y1='210' x2='655' y2='238' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+
+<rect x='120' y='240' width='250' height='64' rx='8' fill='#f1f3f4' stroke='#5f6368' stroke-width='1.5'/><text class='t' x='245' y='264'>a.o</text><text class='c' x='245' y='282'>twice：私有副本（static）</text><text class='c' x='245' y='298'>不对外提供符号</text>
+<rect x='530' y='240' width='250' height='64' rx='8' fill='#f1f3f4' stroke='#5f6368' stroke-width='1.5'/><text class='t' x='655' y='264'>b.o</text><text class='c' x='655' y='282'>twice：私有副本（static）</text><text class='c' x='655' y='298'>不对外提供符号</text>
+<line x1='245' y1='304' x2='330' y2='333' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='655' y1='304' x2='570' y2='333' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+
+<rect x='200' y='335' width='500' height='58' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='450' y='359' text-anchor='middle' font-size='14' font-weight='bold' fill='#137333'>没有外部符号，所以不会冲突</text>
+<text class='c' x='450' y='379'>也不会出现 undefined reference，写在头文件里就能直接用</text>
+</svg>

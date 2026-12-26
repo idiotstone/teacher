@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='425' viewBox='0 0 900 425' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrB' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1a73e8'/></marker>
+<marker id='arrO' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#e37400'/></marker>
+<marker id='arrG' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1e8e3e'/></marker>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#9aa0a6'/></marker>
+</defs>
+<style>.panel{fill:#fafafa;stroke:#d0d0d0}.ti{font-size:16px;font-weight:bold}.code{font-family:Consolas,Courier New,monospace;font-size:15px;fill:#202124}.nm{font-size:15px;font-weight:bold;text-anchor:middle;fill:#202124}.sm{font-size:13px;text-anchor:middle;fill:#5f6368}.out{font-family:Consolas,Courier New,monospace;font-size:16px;font-weight:bold;text-anchor:middle;fill:#202124}</style>
+<rect width='900' height='425' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>为什么要有右值引用：还要用的就拷贝，马上销毁的就接管</text>
+
+<rect class='panel' x='20' y='60' width='420' height='330' rx='10'/>
+<text class='ti' x='36' y='88' fill='#1a73e8'>左值：x 还要继续用 → 拷贝</text>
+<text class='code' x='36' y='114'>Item c(x);</text>
+<rect x='50' y='140' width='100' height='44' rx='8' fill='#ffffff' stroke='#1a73e8' stroke-width='1.5'/><text class='nm' x='100' y='168'>x</text>
+<line x1='100' y1='184' x2='100' y2='228' stroke='#1a73e8' stroke-width='2' marker-end='url(#arrB)'/>
+<rect x='50' y='230' width='100' height='44' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/><text class='nm' x='100' y='258'>数据</text>
+<rect x='290' y='140' width='100' height='44' rx='8' fill='#ffffff' stroke='#e37400' stroke-width='1.5'/><text class='nm' x='340' y='168'>c</text>
+<line x1='340' y1='184' x2='340' y2='228' stroke='#e37400' stroke-width='2' marker-end='url(#arrO)'/>
+<rect x='290' y='230' width='100' height='44' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/><text class='nm' x='340' y='258'>数据（副本）</text>
+<line x1='152' y1='252' x2='288' y2='252' stroke='#e37400' stroke-width='2' marker-end='url(#arrO)'/>
+<text class='sm' x='220' y='242'>复制全部数据</text>
+<text class='out' x='230' y='322'>Item(1): copied</text>
+<text class='sm' x='230' y='352'>x 之后还要用，所以必须拷贝</text>
+
+<rect class='panel' x='460' y='60' width='420' height='330' rx='10'/>
+<text class='ti' x='476' y='88' fill='#137333'>右值：x 马上不用 → 接管</text>
+<text class='code' x='476' y='114'>Item m(std::move(x));</text>
+<rect x='490' y='140' width='100' height='44' rx='8' fill='#f1f3f4' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='5 4'/><text class='nm' x='540' y='168' style='fill:#80868b'>x（不再用）</text>
+<line x1='545' y1='186' x2='640' y2='228' stroke='#9aa0a6' stroke-width='2' stroke-dasharray='5 4' marker-end='url(#arrK)'/>
+<line x1='582' y1='198' x2='598' y2='214' stroke='#d93025' stroke-width='3'/><line x1='598' y1='198' x2='582' y2='214' stroke='#d93025' stroke-width='3'/>
+<rect x='760' y='140' width='100' height='44' rx='8' fill='#ffffff' stroke='#1e8e3e' stroke-width='1.5'/><text class='nm' x='810' y='168'>m</text>
+<line x1='785' y1='186' x2='712' y2='228' stroke='#1e8e3e' stroke-width='2' marker-end='url(#arrG)'/>
+<rect x='610' y='230' width='120' height='44' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/><text class='nm' x='670' y='258'>数据（不复制）</text>
+<text class='sm' x='670' y='296'>m 直接接管 x 的数据</text>
+<text class='out' x='670' y='322'>Item(1): moved</text>
+<text class='sm' x='670' y='352'>std::move 告诉编译器 x 不用了</text>
+
+<text x='450' y='412' text-anchor='middle' font-size='13' fill='#5f6368'>示意：真正的类内部持有指针；示例代码只打印 copied / moved，没有真的转移资源</text>
+</svg>

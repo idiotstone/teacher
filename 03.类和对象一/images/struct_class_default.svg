@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='430' viewBox='0 0 900 430' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<style>.panel{fill:#fafafa;stroke:#d0d0d0}.hd{font-size:18px;font-weight:bold;fill:#202124}.lab{font-size:14px;font-weight:bold;fill:#202124}.mono{font-family:Consolas,Courier New,monospace;font-size:15px;fill:#202124}.c{font-size:13px;fill:#5f6368}.ok{font-size:13px;font-weight:bold;fill:#137333}.bad{font-size:13px;font-weight:bold;fill:#c5221f}.n{font-size:13px;text-anchor:middle;fill:#5f6368}</style>
+<rect width='900' height='430' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>struct 和 class：只有默认权限不同</text>
+
+<rect class='panel' x='30' y='56' width='410' height='286' rx='10'/>
+<text class='hd' x='46' y='82'>struct：默认 public</text>
+<text class='lab' x='46' y='108'>① 成员默认</text>
+<rect x='46' y='116' width='378' height='84' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='mono' x='62' y='140'>struct SPoint { int x; };</text>
+<text class='c' x='62' y='162'>x 默认是 public</text>
+<text class='ok' x='62' y='184'>sp.x = 1;    可以访问 ✓</text>
+<text class='lab' x='46' y='228'>② 继承默认</text>
+<rect x='46' y='236' width='378' height='84' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='mono' x='62' y='260'>struct DerivedByStruct : Base {};</text>
+<text class='c' x='62' y='282'>等价于 : public Base，公有继承</text>
+<text class='ok' x='62' y='304'>d1.hello();    外部可以访问 ✓</text>
+
+<rect class='panel' x='460' y='56' width='410' height='286' rx='10'/>
+<text class='hd' x='476' y='82'>class：默认 private</text>
+<text class='lab' x='476' y='108'>① 成员默认</text>
+<rect x='476' y='116' width='378' height='84' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text class='mono' x='492' y='140'>class CPoint { int x; };</text>
+<text class='c' x='492' y='162'>x 默认是 private</text>
+<text class='bad' x='492' y='184'>cp.x = 3;    编译报错 ×</text>
+<text class='lab' x='476' y='228'>② 继承默认</text>
+<rect x='476' y='236' width='378' height='84' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text class='mono' x='492' y='260'>class DerivedByClass : Base {};</text>
+<text class='c' x='492' y='282'>等价于 : private Base，私有继承</text>
+<text class='bad' x='492' y='304'>d2.hello();    外部编译报错 ×</text>
+
+<text class='n' x='450' y='378'>继承的默认方式由派生类用的关键字决定，和基类是 struct 还是 class 无关</text>
+<text class='n' x='450' y='402'>除了这两处默认权限，struct 和 class 定义的都是类；建议显式写出限定符和继承方式，不依赖默认值</text>
+</svg>

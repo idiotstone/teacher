@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='470' viewBox='0 0 900 470' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<style>.panel{fill:#fafafa;stroke:#d0d0d0}.t{font-size:15px;font-weight:bold;text-anchor:middle;fill:#202124}.c{font-size:13px;text-anchor:middle;fill:#5f6368}.def{font-family:Consolas,Courier New,monospace;font-size:14px;fill:#202124}.sym{font-family:Consolas,Courier New,monospace;font-size:17px;font-weight:bold;text-anchor:middle}</style>
+<rect width='900' height='470' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>反方向：C 调用 C++ 写的函数，也需要 extern "C"</text>
+
+<rect class='panel' x='20' y='60' width='420' height='390' rx='10'/>
+<text x='36' y='88' font-size='16' font-weight='bold' fill='#c5221f'>C++ 定义没加 extern "C"</text>
+<text class='def' x='36' y='114'>int add(int a, int b)</text>
+<rect x='50' y='140' width='360' height='70' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='t' x='230' y='166'>C 代码调用 add(1, 2)</text><text class='c' x='230' y='192'>C 编译器找的符号：add</text>
+<circle cx='230' cy='232' r='18' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/><text x='230' y='240' text-anchor='middle' font-size='22' fill='#c5221f'>≠</text>
+<rect x='50' y='252' width='360' height='70' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='t' x='230' y='278'>C++ 目标文件里的符号</text><text class='sym' x='230' y='306' fill='#e37400'>_Z3addii</text>
+<rect x='50' y='342' width='360' height='56' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text x='230' y='376' text-anchor='middle' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='bold' fill='#c5221f'>undefined reference to `add'</text>
+<text class='c' x='230' y='428'>C 找 add，目标文件里是 _Z3addii，对不上</text>
+
+<rect class='panel' x='460' y='60' width='420' height='390' rx='10'/>
+<text x='476' y='88' font-size='16' font-weight='bold' fill='#137333'>C++ 定义加了 extern "C"</text>
+<text class='def' x='476' y='114'>extern "C" int add(int a, int b)</text>
+<rect x='490' y='140' width='360' height='70' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='t' x='670' y='166'>C 代码调用 add(1, 2)</text><text class='c' x='670' y='192'>C 编译器找的符号：add</text>
+<circle cx='670' cy='232' r='18' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/><text x='670' y='240' text-anchor='middle' font-size='22' fill='#137333'>=</text>
+<rect x='490' y='252' width='360' height='70' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='t' x='670' y='278'>C++ 目标文件里的符号</text><text class='sym' x='670' y='306' fill='#137333'>add</text>
+<rect x='490' y='342' width='360' height='56' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='670' y='376' text-anchor='middle' font-size='15' font-weight='bold' fill='#137333'>链接成功：add(1, 2) = 3</text>
+<text class='c' x='670' y='428'>两边都是 add，名字对上了</text>
+</svg>

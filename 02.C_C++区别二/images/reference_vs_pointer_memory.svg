@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='400' viewBox='0 0 900 400' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.code{font-family:Consolas,Courier New,monospace;font-size:16px;fill:#202124}.val{font-family:Consolas,Courier New,monospace;font-size:20px;font-weight:bold;text-anchor:middle;fill:#202124}.c{font-size:13px;text-anchor:middle;fill:#5f6368}.tg{font-family:Consolas,Courier New,monospace;font-size:15px;font-weight:bold;text-anchor:middle}.row{fill:#fafafa;stroke:#d0d0d0}.rc{font-family:Consolas,Courier New,monospace;font-size:15px;fill:#202124}.rt{font-size:13px;fill:#5f6368}.yes{font-size:13px;font-weight:bold;text-anchor:middle;fill:#137333}.no{font-size:13px;font-weight:bold;text-anchor:middle;fill:#c5221f}</style>
+<rect width='900' height='400' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>引用和指针：取地址的区别</text>
+
+<rect x='40' y='70' width='300' height='110' rx='8' fill='#fafafa' stroke='#5f6368' stroke-width='1.5'/>
+<text class='code' x='56' y='100'>int a = 30;</text>
+<text class='code' x='56' y='128'>int *p = &amp;a;</text>
+<text class='code' x='56' y='156'>int &amp;r = a;</text>
+
+<rect x='425' y='88' width='44' height='24' rx='12' fill='#e8f0fe' stroke='#1a73e8'/><text class='tg' x='447' y='105' fill='#1a73e8'>a</text>
+<rect x='485' y='88' width='44' height='24' rx='12' fill='#fef3e0' stroke='#e37400'/><text class='tg' x='507' y='105' fill='#e37400'>r</text>
+<line x1='447' y1='112' x2='462' y2='130' stroke='#555' stroke-width='1.5' marker-end='url(#arrK)'/>
+<line x1='507' y1='112' x2='492' y2='130' stroke='#555' stroke-width='1.5' marker-end='url(#arrK)'/>
+<rect x='420' y='132' width='120' height='60' rx='8' fill='#ffffff' stroke='#555' stroke-width='1.5'/><text class='val' x='480' y='170'>30</text>
+<text class='c' x='480' y='214'>地址 0x1000</text>
+<text class='c' x='480' y='234'>a 和 r 共用这一个地址</text>
+
+<rect x='738' y='88' width='44' height='24' rx='12' fill='#e8f0fe' stroke='#1a73e8'/><text class='tg' x='760' y='105' fill='#1a73e8'>p</text>
+<line x1='760' y1='112' x2='760' y2='130' stroke='#555' stroke-width='1.5' marker-end='url(#arrK)'/>
+<rect x='700' y='132' width='120' height='60' rx='8' fill='#ffffff' stroke='#555' stroke-width='1.5'/><text class='val' x='760' y='170'>0x1000</text>
+<text class='c' x='760' y='214'>地址 0x2000</text>
+<text class='c' x='760' y='234'>p 自己是一个变量</text>
+<line x1='698' y1='162' x2='542' y2='162' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<text class='c' x='620' y='152'>指向</text>
+<text x='860' y='258' text-anchor='end' font-size='12' fill='#80868b'>（地址仅为示意）</text>
+
+<rect class='row' x='40' y='268' width='820' height='34'/><text class='rc' x='56' y='290'>&amp;r == &amp;a</text><rect x='230' y='273' width='56' height='24' rx='12' fill='#e6f4ea' stroke='#1e8e3e'/><text class='yes' x='258' y='290'>yes</text><text class='rt' x='300' y='290'>引用没有自己的地址，对 r 取地址，得到的就是 a 的地址</text>
+<rect class='row' x='40' y='310' width='820' height='34'/><text class='rc' x='56' y='332'>p == &amp;a</text><rect x='230' y='315' width='56' height='24' rx='12' fill='#e6f4ea' stroke='#1e8e3e'/><text class='yes' x='258' y='332'>yes</text><text class='rt' x='300' y='332'>p 里保存的就是 a 的地址</text>
+<rect class='row' x='40' y='352' width='820' height='34'/><text class='rc' x='56' y='374'>&amp;p == &amp;a</text><rect x='230' y='357' width='56' height='24' rx='12' fill='#fce8e6' stroke='#d93025'/><text class='no' x='258' y='374'>no</text><text class='rt' x='300' y='374'>&amp;p 是指针 p 自己的地址（0x2000），不是 a 的地址</text>
+</svg>

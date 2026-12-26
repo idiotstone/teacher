@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='350' viewBox='0 0 900 350' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrG' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1e8e3e'/></marker>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.panel{fill:#fafafa;stroke:#d0d0d0}.box{fill:#fff;stroke:#555;stroke-width:1.5}.name{text-anchor:middle;font-size:16px;font-weight:bold;fill:#202124}.val{text-anchor:middle;font-size:15px;font-family:Consolas,Courier New,monospace;fill:#202124}.cap{font-size:13px;fill:#80868b}.sub{text-anchor:middle;font-size:13px;fill:#5f6368}</style>
+<rect width='900' height='350' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>const int *p2 = &amp;a;  的两种情况</text>
+
+<rect class='panel' x='20' y='60' width='430' height='270' rx='10'/>
+<text x='36' y='88' font-size='16' font-weight='bold' fill='#202124'>const 限制的是“访问路径”，不是对象本身</text>
+
+<rect x='330' y='160' width='100' height='80' rx='6' class='box'/>
+<text class='name' x='380' y='195'>int a</text><text class='val' x='380' y='222'>1</text>
+
+<rect x='40' y='105' width='150' height='56' rx='6' fill='#e6f4ea' stroke='#1e8e3e'/>
+<text x='115' y='128' text-anchor='middle' font-size='16' font-family='Consolas,Courier New,monospace' fill='#202124'>a = 5;</text>
+<text class='sub' x='115' y='148'>按名字写</text>
+<line x1='190' y1='133' x2='328' y2='185' stroke='#1e8e3e' stroke-width='2' marker-end='url(#arrG)'/>
+<text x='232' y='138' font-size='14' fill='#137333'>允许</text>
+
+<rect x='40' y='250' width='150' height='56' rx='6' fill='#fce8e6' stroke='#d93025'/>
+<text x='115' y='273' text-anchor='middle' font-size='16' font-family='Consolas,Courier New,monospace' fill='#202124'>*p2 = 5;</text>
+<text class='sub' x='115' y='293'>通过 p2 写</text>
+<line x1='190' y1='278' x2='285' y2='232' stroke='#d93025' stroke-width='2' stroke-dasharray='6 4'/>
+<line x1='297' y1='218' x2='315' y2='236' stroke='#d93025' stroke-width='3'/>
+<line x1='315' y1='218' x2='297' y2='236' stroke='#d93025' stroke-width='3'/>
+<text x='225' y='274' font-size='14' fill='#c5221f'>编译报错</text>
+
+<rect class='panel' x='470' y='60' width='410' height='270' rx='10'/>
+<text x='486' y='88' font-size='16' font-weight='bold' fill='#202124'>p2 自己可以改指向：箭头换到 b</text>
+
+<text class='cap' x='490' y='118'>改之前（p2 = &amp;a;）</text>
+<rect class='box' x='500' y='128' width='80' height='40' rx='6'/><text class='name' x='540' y='153'>p2</text>
+<rect class='box' x='700' y='122' width='100' height='30' rx='6'/><text class='val' x='750' y='142'>a [1]</text>
+<rect class='box' x='700' y='158' width='100' height='30' rx='6'/><text class='val' x='750' y='178'>b [2]</text>
+<line x1='580' y1='148' x2='698' y2='137' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+
+<line x1='490' y1='205' x2='860' y2='205' stroke='#d0d0d0'/>
+
+<text class='cap' x='490' y='228'>改之后（p2 = &amp;b;，允许）</text>
+<rect class='box' x='500' y='238' width='80' height='40' rx='6'/><text class='name' x='540' y='263'>p2</text>
+<rect class='box' x='700' y='232' width='100' height='30' rx='6' opacity='0.5'/><text class='val' x='750' y='252' opacity='0.5'>a [1]</text>
+<rect class='box' x='700' y='268' width='100' height='30' rx='6'/><text class='val' x='750' y='288'>b [2]</text>
+<line x1='580' y1='258' x2='698' y2='284' stroke='#1e8e3e' stroke-width='2' marker-end='url(#arrG)'/>
+</svg>

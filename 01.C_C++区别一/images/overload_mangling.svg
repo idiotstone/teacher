@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='460' viewBox='0 0 900 460' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrG' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1e8e3e'/></marker>
+<marker id='arrR' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#d93025'/></marker>
+</defs>
+<style>.code{font-family:Consolas,Courier New,monospace;font-size:17px;text-anchor:middle;fill:#202124}.lbl{font-size:13px;text-anchor:middle;fill:#5f6368}.note{font-size:13px;fill:#5f6368}</style>
+<rect width='900' height='460' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>名字修饰：参数类型被编码进符号名</text>
+
+<text x='40' y='66' font-size='15' font-weight='bold' fill='#137333'>参数不同 → 修饰后的名字不同，链接器能区分</text>
+<rect x='40' y='80' width='300' height='60' rx='8' fill='#ffffff' stroke='#1e8e3e' stroke-width='1.5'/><text class='code' x='190' y='116'>add(int, int)</text>
+<line x1='340' y1='110' x2='558' y2='110' stroke='#1e8e3e' stroke-width='2' marker-end='url(#arrG)'/><text class='lbl' x='449' y='101'>名字修饰</text>
+<rect x='560' y='80' width='300' height='60' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/><text class='code' x='710' y='116'>_Z3addii</text>
+
+<rect x='40' y='160' width='300' height='60' rx='8' fill='#ffffff' stroke='#1e8e3e' stroke-width='1.5'/><text class='code' x='190' y='196'>add(double, double)</text>
+<line x1='340' y1='190' x2='558' y2='190' stroke='#1e8e3e' stroke-width='2' marker-end='url(#arrG)'/><text class='lbl' x='449' y='181'>名字修饰</text>
+<rect x='560' y='160' width='300' height='60' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/><text class='code' x='710' y='196'>_Z3adddd</text>
+
+<text class='note' x='40' y='248'>_Z3addii = _Z（C++ 符号）+ 3add（名字 add，长度 3）+ ii（两个 int 参数）</text>
+<text class='note' x='40' y='268'>_Z3adddd 末尾的 dd 表示两个 double 参数</text>
+
+<text x='40' y='306' font-size='15' font-weight='bold' fill='#c5221f'>只有返回值不同 → 修饰后的名字相同，链接时冲突</text>
+<rect x='40' y='320' width='300' height='50' rx='8' fill='#ffffff' stroke='#d93025' stroke-width='1.5'/><text class='code' x='190' y='351'>int f(int)</text>
+<line x1='340' y1='345' x2='558' y2='345' stroke='#d93025' stroke-width='2' marker-end='url(#arrR)'/><text class='lbl' x='449' y='336'>名字修饰</text>
+<rect x='560' y='320' width='300' height='50' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/><text class='code' x='710' y='351'>_Z1fi</text>
+
+<rect x='40' y='380' width='300' height='50' rx='8' fill='#ffffff' stroke='#d93025' stroke-width='1.5'/><text class='code' x='190' y='411'>double f(int)</text>
+<line x1='340' y1='405' x2='558' y2='405' stroke='#d93025' stroke-width='2' marker-end='url(#arrR)'/><text class='lbl' x='449' y='396'>名字修饰</text>
+<rect x='560' y='380' width='300' height='50' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/><text class='code' x='710' y='411'>_Z1fi</text>
+
+<text x='450' y='452' text-anchor='middle' font-size='13' fill='#c5221f'>两个函数的符号名都是 _Z1fi：返回类型没有编码进符号名</text>
+</svg>

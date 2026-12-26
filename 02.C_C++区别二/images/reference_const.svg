@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='380' viewBox='0 0 900 380' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrO' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#e37400'/></marker>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.panel{fill:#fafafa;stroke:#d0d0d0}.ti{font-size:16px;font-weight:bold;fill:#202124}.c{font-size:13px;fill:#5f6368}.cm{font-size:13px;text-anchor:middle;fill:#5f6368}.bx{font-family:Consolas,Courier New,monospace;font-size:13px;text-anchor:middle;fill:#202124}.code{font-family:Consolas,Courier New,monospace;font-size:16px;text-anchor:middle;fill:#202124}.good{font-size:13px;text-anchor:middle;fill:#137333}.bad{font-size:13px;text-anchor:middle;fill:#c5221f}</style>
+<rect width='900' height='380' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>const 引用</text>
+
+<rect class='panel' x='20' y='60' width='280' height='300' rx='10'/>
+<text class='ti' x='36' y='90'>不拷贝：省时间</text>
+<text class='c' x='36' y='122'>值传递：复制一份</text>
+<rect x='36' y='132' width='100' height='50' rx='6' fill='#ffffff' stroke='#555' stroke-width='1.5'/><text class='bx' x='86' y='162'>std::string</text>
+<line x1='138' y1='157' x2='172' y2='157' stroke='#e37400' stroke-width='2' marker-end='url(#arrO)'/>
+<rect x='176' y='132' width='100' height='50' rx='6' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/><text class='bx' x='226' y='162'>副本</text>
+<text class='c' x='36' y='224'>传引用：不复制</text>
+<rect x='36' y='234' width='100' height='50' rx='6' fill='#ffffff' stroke='#555' stroke-width='1.5'/><text class='bx' x='86' y='264'>std::string</text>
+<rect x='186' y='247' width='44' height='24' rx='12' fill='#fef3e0' stroke='#e37400'/><text class='bx' x='208' y='264' style='font-weight:bold;fill:#e37400'>s</text>
+<line x1='184' y1='259' x2='140' y2='259' stroke='#555' stroke-width='1.5' marker-end='url(#arrK)'/>
+<text class='cm' x='160' y='328'>对大对象（比如 std::string）更省时间</text>
+
+<rect class='panel' x='310' y='60' width='280' height='300' rx='10'/>
+<text class='ti' x='326' y='90'>const：不能通过 s 修改</text>
+<text x='450' y='118' text-anchor='middle' font-family='Consolas,Courier New,monospace' font-size='12' fill='#202124'>void print_len(const std::string &amp;s)</text>
+<rect x='330' y='136' width='240' height='70' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='good' x='450' y='168' style='font-size:15px;font-weight:bold'>读取 s</text><text class='good' x='450' y='190'>可以</text>
+<rect x='330' y='222' width='240' height='70' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text class='bad' x='450' y='254' style='font-size:15px;font-weight:bold'>通过 s 修改原对象</text><text class='bad' x='450' y='276'>编译报错</text>
+<text class='cm' x='450' y='328'>加了 const，函数里只能读，不能改</text>
+
+<rect class='panel' x='600' y='60' width='280' height='300' rx='10'/>
+<text class='ti' x='616' y='90'>可以绑定临时值</text>
+<rect x='620' y='110' width='240' height='80' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='code' x='740' y='142'>const int &amp;r = 10;</text><text class='good' x='740' y='170'>可以</text>
+<rect x='620' y='206' width='240' height='80' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text class='code' x='740' y='238'>int &amp;r = 10;</text><text class='bad' x='740' y='266'>编译报错</text>
+<text class='cm' x='740' y='328'>非 const 引用不能绑定临时值</text>
+</svg>

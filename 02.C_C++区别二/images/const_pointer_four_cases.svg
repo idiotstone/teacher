@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='480' viewBox='0 0 900 480' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs><marker id='arr' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker></defs>
+<style>.box{fill:#fff;stroke:#555;stroke-width:1.5}.name{text-anchor:middle;font-size:16px;font-weight:bold;fill:#202124}.val{text-anchor:middle;font-size:15px;font-family:Consolas,Courier New,monospace;fill:#202124}.cap{text-anchor:middle;font-size:12px;fill:#80868b}.code{font-size:18px;font-family:Consolas,Courier New,monospace;fill:#202124}.panel{fill:#fafafa;stroke:#d0d0d0}.ok{fill:#e6f4ea;stroke:#1e8e3e}.bad{fill:#fce8e6;stroke:#d93025}.oktxt{text-anchor:middle;font-size:14px;fill:#137333}.badtxt{text-anchor:middle;font-size:14px;fill:#c5221f}.arrow{stroke:#555;stroke-width:2;fill:none}</style>
+<rect width='900' height='480' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>const 和一级指针：四种写法各锁住什么</text>
+
+<rect class='panel' x='20' y='60' width='420' height='190' rx='10'/>
+<text class='code' x='36' y='90'>int *p1 = &amp;a;</text>
+<text class='cap' x='110' y='122'>指针变量</text><text class='cap' x='340' y='122'>被指向的对象</text>
+<rect class='box' x='50' y='130' width='120' height='56' rx='6'/><text class='name' x='110' y='152'>p1</text><text class='val' x='110' y='174'>&amp;a</text>
+<line class='arrow' x1='170' y1='158' x2='278' y2='158' marker-end='url(#arr)'/>
+<rect class='box' x='280' y='130' width='120' height='56' rx='6'/><text class='name' x='340' y='152'>a</text><text class='val' x='340' y='174'>1</text>
+<rect class='ok' x='50' y='205' width='120' height='28' rx='14'/><text class='oktxt' x='110' y='224'>指向可改</text>
+<rect class='ok' x='280' y='205' width='120' height='28' rx='14'/><text class='oktxt' x='340' y='224'>*p1 可写</text>
+
+<rect class='panel' x='460' y='60' width='420' height='190' rx='10'/>
+<text class='code' x='476' y='90'>const int *p2 = &amp;a;</text>
+<text class='cap' x='550' y='122'>指针变量</text><text class='cap' x='780' y='122'>被指向的对象</text>
+<rect class='box' x='490' y='130' width='120' height='56' rx='6'/><text class='name' x='550' y='152'>p2</text><text class='val' x='550' y='174'>&amp;a</text>
+<line class='arrow' x1='610' y1='158' x2='718' y2='158' marker-end='url(#arr)'/>
+<rect class='box' x='720' y='130' width='120' height='56' rx='6'/><text class='name' x='780' y='152'>a</text><text class='val' x='780' y='174'>1</text>
+<rect class='ok' x='490' y='205' width='120' height='28' rx='14'/><text class='oktxt' x='550' y='224'>指向可改</text>
+<rect class='bad' x='720' y='205' width='120' height='28' rx='14'/><text class='badtxt' x='780' y='224'>*p2 只读</text>
+
+<rect class='panel' x='20' y='270' width='420' height='190' rx='10'/>
+<text class='code' x='36' y='300'>int * const p3 = &amp;a;</text>
+<text class='cap' x='110' y='332'>指针变量</text><text class='cap' x='340' y='332'>被指向的对象</text>
+<rect class='box' x='50' y='340' width='120' height='56' rx='6'/><text class='name' x='110' y='362'>p3</text><text class='val' x='110' y='384'>&amp;a</text>
+<line class='arrow' x1='170' y1='368' x2='278' y2='368' marker-end='url(#arr)'/>
+<rect class='box' x='280' y='340' width='120' height='56' rx='6'/><text class='name' x='340' y='362'>a</text><text class='val' x='340' y='384'>1</text>
+<rect class='bad' x='50' y='415' width='120' height='28' rx='14'/><text class='badtxt' x='110' y='434'>指向锁定</text>
+<rect class='ok' x='280' y='415' width='120' height='28' rx='14'/><text class='oktxt' x='340' y='434'>*p3 可写</text>
+
+<rect class='panel' x='460' y='270' width='420' height='190' rx='10'/>
+<text class='code' x='476' y='300'>const int * const p4 = &amp;a;</text>
+<text class='cap' x='550' y='332'>指针变量</text><text class='cap' x='780' y='332'>被指向的对象</text>
+<rect class='box' x='490' y='340' width='120' height='56' rx='6'/><text class='name' x='550' y='362'>p4</text><text class='val' x='550' y='384'>&amp;a</text>
+<line class='arrow' x1='610' y1='368' x2='718' y2='368' marker-end='url(#arr)'/>
+<rect class='box' x='720' y='340' width='120' height='56' rx='6'/><text class='name' x='780' y='362'>a</text><text class='val' x='780' y='384'>1</text>
+<rect class='bad' x='490' y='415' width='120' height='28' rx='14'/><text class='badtxt' x='550' y='434'>指向锁定</text>
+<rect class='bad' x='720' y='415' width='120' height='28' rx='14'/><text class='badtxt' x='780' y='434'>*p4 只读</text>
+</svg>

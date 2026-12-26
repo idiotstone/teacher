@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='420' viewBox='0 0 900 420' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.ti{font-size:16px;font-weight:bold;fill:#202124}.mono{font-family:Consolas,Courier New,monospace;font-size:15px;fill:#202124}.c{font-size:13px;fill:#5f6368}</style>
+<rect width='900' height='420' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>类是图纸，对象才是真正存在的实体</text>
+
+<rect x='30' y='150' width='220' height='130' rx='10' fill='#ffffff' stroke='#5f6368' stroke-width='1.5' stroke-dasharray='6 4'/>
+<text class='ti' x='46' y='180'>class Person</text>
+<text class='c' x='46' y='206'>只是一个类型，描述实体</text>
+<text class='c' x='46' y='228'>不占内存</text>
+<text class='c' x='46' y='250'>不是实际存在的</text>
+<text class='c' x='140' y='304' text-anchor='middle'>用类实例化对象</text>
+
+<rect x='420' y='65' width='450' height='70' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='mono' x='436' y='92'>Person s0;</text>
+<text class='c' x='436' y='118'>全局对象：整个程序运行期间都存在</text>
+
+<rect x='420' y='155' width='450' height='70' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='mono' x='436' y='182'>Person s1;</text>
+<text class='c' x='436' y='208'>栈对象：出作用域时自动释放</text>
+
+<rect x='420' y='245' width='450' height='105' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='mono' x='436' y='270'>Person *s2 = new Person;</text>
+<rect x='436' y='282' width='110' height='36' rx='6' fill='#ffffff' stroke='#555' stroke-width='1.5'/>
+<text class='mono' x='446' y='305'>Person *s2</text>
+<line x1='546' y1='300' x2='638' y2='300' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<rect x='640' y='282' width='210' height='36' rx='6' fill='#ffffff' stroke='#555' stroke-width='1.5'/>
+<text class='c' x='745' y='305' text-anchor='middle'>堆上的 Person 对象</text>
+<text class='c' x='436' y='340'>堆对象：用完要手动 delete s2;</text>
+
+<line x1='250' y1='215' x2='418' y2='100' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='250' y1='215' x2='418' y2='190' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='250' y1='215' x2='418' y2='297' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+
+<text x='450' y='392' text-anchor='middle' font-size='14' fill='#5f6368'>类对应抽象的类型，对象对应现实中真正存在的实体</text>
+</svg>

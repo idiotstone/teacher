@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='375' viewBox='0 0 900 375' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+</defs>
+<style>.code{font-family:Consolas,Courier New,monospace;font-size:16px;fill:#202124}.st{font-size:14px;font-weight:bold;text-anchor:middle;fill:#202124}.c{font-size:13px;text-anchor:middle;fill:#5f6368}.val{font-family:Consolas,Courier New,monospace;font-size:24px;font-weight:bold;text-anchor:middle;fill:#202124}.tg{font-family:Consolas,Courier New,monospace;font-size:15px;font-weight:bold;text-anchor:middle}</style>
+<rect width='900' height='375' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>引用是已有对象的别名</text>
+
+<rect x='40' y='80' width='340' height='140' rx='8' fill='#fafafa' stroke='#5f6368' stroke-width='1.5'/>
+<text class='code' x='56' y='112'>int a = 10;</text>
+<text class='code' x='56' y='144'>int &amp;r = a;   // r 是 a 的别名</text>
+<text class='code' x='56' y='176'>r = 20;       // 等价于 a = 20</text>
+
+<text class='st' x='500' y='100'>int &amp;r = a; 之后</text>
+<rect x='445' y='112' width='50' height='26' rx='13' fill='#e8f0fe' stroke='#1a73e8'/><text class='tg' x='470' y='131' fill='#1a73e8'>a</text>
+<rect x='505' y='112' width='50' height='26' rx='13' fill='#fef3e0' stroke='#e37400'/><text class='tg' x='530' y='131' fill='#e37400'>r</text>
+<line x1='470' y1='138' x2='490' y2='156' stroke='#555' stroke-width='1.5' marker-end='url(#arrK)'/>
+<line x1='530' y1='138' x2='510' y2='156' stroke='#555' stroke-width='1.5' marker-end='url(#arrK)'/>
+<rect x='440' y='158' width='120' height='70' rx='8' fill='#ffffff' stroke='#555' stroke-width='1.5'/><text class='val' x='500' y='202'>10</text>
+<text class='c' x='500' y='252'>同一块内存</text>
+<text x='500' y='272' text-anchor='middle' font-family='Consolas,Courier New,monospace' font-size='14' fill='#202124'>&amp;r == &amp;a</text>
+
+<line x1='562' y1='193' x2='698' y2='193' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<text x='630' y='183' text-anchor='middle' font-family='Consolas,Courier New,monospace' font-size='14' fill='#202124'>r = 20;</text>
+
+<text class='st' x='760' y='100'>r = 20; 之后</text>
+<rect x='705' y='112' width='50' height='26' rx='13' fill='#e8f0fe' stroke='#1a73e8'/><text class='tg' x='730' y='131' fill='#1a73e8'>a</text>
+<rect x='765' y='112' width='50' height='26' rx='13' fill='#fef3e0' stroke='#e37400'/><text class='tg' x='790' y='131' fill='#e37400'>r</text>
+<line x1='730' y1='138' x2='750' y2='156' stroke='#555' stroke-width='1.5' marker-end='url(#arrK)'/>
+<line x1='790' y1='138' x2='770' y2='156' stroke='#555' stroke-width='1.5' marker-end='url(#arrK)'/>
+<rect x='700' y='158' width='120' height='70' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/><text class='val' x='760' y='202'>20</text>
+<text class='c' x='760' y='252'>a 也变成了 20</text>
+
+<text x='450' y='320' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>引用不是新对象：r 和 a 是同一块内存的两个名字</text>
+<text x='450' y='348' text-anchor='middle' font-size='13' fill='#5f6368'>int &amp;r 里的 &amp; 是声明引用的符号，不是取地址运算符</text>
+</svg>

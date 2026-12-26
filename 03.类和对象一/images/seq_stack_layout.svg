@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='570' viewBox='0 0 900 570' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrO' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#e37400'/></marker>
+</defs>
+<style>.ti{font-size:16px;font-weight:bold;fill:#202124}.mono{font-family:Consolas,Courier New,monospace;font-size:15px;fill:#202124;text-anchor:middle}.c{font-size:13px;fill:#5f6368}.idx{font-size:12px;text-anchor:middle;fill:#5f6368}.top{font-family:Consolas,Courier New,monospace;font-size:14px;text-anchor:middle;fill:#b45f00}.n{font-size:13px;text-anchor:middle;fill:#5f6368}</style>
+<rect width='900' height='570' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>顺序栈：堆上的数组 + 栈顶下标 mTop（容量 5）</text>
+
+<text class='c' x='280' y='64'>mpArr：堆上的数组，下标 0 ~ 4</text>
+<text class='idx' x='315' y='88'>0</text>
+<text class='idx' x='385' y='88'>1</text>
+<text class='idx' x='455' y='88'>2</text>
+<text class='idx' x='525' y='88'>3</text>
+<text class='idx' x='595' y='88'>4</text>
+
+<!-- row A: empty stack, mTop = -1 -->
+<text class='ti' x='30' y='114'>① 空栈</text>
+<text class='c' x='30' y='134'>构造函数里 mTop = -1</text>
+<rect x='280' y='96' width='70' height='40' fill='#ffffff' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='4 3'/>
+<rect x='350' y='96' width='70' height='40' fill='#ffffff' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='4 3'/>
+<rect x='420' y='96' width='70' height='40' fill='#ffffff' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='4 3'/>
+<rect x='490' y='96' width='70' height='40' fill='#ffffff' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='4 3'/>
+<rect x='560' y='96' width='70' height='40' fill='#ffffff' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='4 3'/>
+<line x1='262' y1='168' x2='262' y2='140' stroke='#e37400' stroke-width='2' marker-end='url(#arrO)'/>
+<text class='top' x='262' y='184'>mTop = -1</text>
+<text class='ti' x='660' y='114'>empty() 返回 1</text>
+<text class='c' x='660' y='134'>mTop == -1</text>
+
+<!-- row B: push 10, 20, 30 -->
+<text class='ti' x='30' y='218'>② push 10, 20, 30</text>
+<text class='c' x='30' y='238'>先 ++mTop，再存值</text>
+<rect x='280' y='200' width='70' height='40' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='mono' x='315' y='226'>10</text>
+<rect x='350' y='200' width='70' height='40' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='mono' x='385' y='226'>20</text>
+<rect x='420' y='200' width='70' height='40' fill='#fef3e0' stroke='#e37400' stroke-width='2.5'/>
+<text class='mono' x='455' y='226'>30</text>
+<rect x='490' y='200' width='70' height='40' fill='#ffffff' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='4 3'/>
+<rect x='560' y='200' width='70' height='40' fill='#ffffff' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='4 3'/>
+<line x1='455' y1='272' x2='455' y2='244' stroke='#e37400' stroke-width='2' marker-end='url(#arrO)'/>
+<text class='top' x='455' y='288'>mTop = 2</text>
+<text class='ti' x='660' y='218'>栈顶是 30</text>
+<text class='c' x='660' y='238'>元素个数 = mTop + 1 = 3</text>
+
+<!-- row C: pop once -->
+<text class='ti' x='30' y='322'>③ pop() 一次</text>
+<text class='c' x='30' y='342'>只做 mTop--，不擦除数据</text>
+<rect x='280' y='304' width='70' height='40' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='mono' x='315' y='330'>10</text>
+<rect x='350' y='304' width='70' height='40' fill='#fef3e0' stroke='#e37400' stroke-width='2.5'/>
+<text class='mono' x='385' y='330'>20</text>
+<rect x='420' y='304' width='70' height='40' fill='#eeeeee' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='4 3'/>
+<text class='mono' x='455' y='330' style='fill:#9aa0a6'>30</text>
+<rect x='490' y='304' width='70' height='40' fill='#ffffff' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='4 3'/>
+<rect x='560' y='304' width='70' height='40' fill='#ffffff' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='4 3'/>
+<line x1='385' y1='376' x2='385' y2='348' stroke='#e37400' stroke-width='2' marker-end='url(#arrO)'/>
+<text class='top' x='385' y='392'>mTop = 1</text>
+<text class='ti' x='660' y='322'>30 还在内存里</text>
+<text class='c' x='660' y='342'>只是不再属于栈</text>
+
+<!-- row D: push 40, 50, 60, full -->
+<text class='ti' x='30' y='426'>④ push 40, 50, 60</text>
+<text class='c' x='30' y='446'>40 覆盖了原来的 30，栈满</text>
+<rect x='280' y='408' width='70' height='40' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='mono' x='315' y='434'>10</text>
+<rect x='350' y='408' width='70' height='40' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='mono' x='385' y='434'>20</text>
+<rect x='420' y='408' width='70' height='40' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='mono' x='455' y='434'>40</text>
+<rect x='490' y='408' width='70' height='40' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text class='mono' x='525' y='434'>50</text>
+<rect x='560' y='408' width='70' height='40' fill='#fef3e0' stroke='#e37400' stroke-width='2.5'/>
+<text class='mono' x='595' y='434'>60</text>
+<line x1='595' y1='480' x2='595' y2='452' stroke='#e37400' stroke-width='2' marker-end='url(#arrO)'/>
+<text class='top' x='595' y='496'>mTop = 4</text>
+<text class='ti' x='660' y='426'>full() 返回 1</text>
+<text class='c' x='660' y='446'>mTop == mSize - 1</text>
+
+<text class='n' x='450' y='532'>push：mpArr[++mTop] = val，先让 mTop 上移，再存值；空栈用 -1，因为下标 0 是有效位置</text>
+<text class='n' x='450' y='552'>橙色格是栈顶，虚线灰格是没有元素或已经出栈的位置</text>
+</svg>

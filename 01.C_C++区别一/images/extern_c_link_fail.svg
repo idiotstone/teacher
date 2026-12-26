@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='510' viewBox='0 0 900 510' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs>
+<marker id='arrK' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker>
+<marker id='arrR' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#d93025'/></marker>
+</defs>
+<style>.t{font-size:15px;font-weight:bold;text-anchor:middle;fill:#202124}.m{font-family:Consolas,Courier New,monospace;font-size:13px;text-anchor:middle;fill:#202124}.c{font-size:13px;text-anchor:middle;fill:#5f6368}.lb{font-size:13px;fill:#5f6368}.sym{font-family:Consolas,Courier New,monospace;font-size:17px;font-weight:bold;text-anchor:middle}.hd{font-size:14px;font-weight:bold;text-anchor:middle;fill:#5f6368}</style>
+<rect width='900' height='510' fill='#ffffff'/>
+<text x='450' y='34' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>不加 extern "C"：链接时名字对不上</text>
+<text class='hd' x='220' y='60'>C 库</text><text class='hd' x='680' y='60'>C++ 调用方</text>
+
+<rect x='40' y='70' width='360' height='84' rx='8' fill='#ffffff' stroke='#5f6368' stroke-width='1.5'/>
+<text class='t' x='220' y='98'>mylib.c（C 库）</text>
+<text class='m' x='220' y='126'>int add(int a, int b) { return a + b; }</text>
+<rect x='500' y='70' width='360' height='84' rx='8' fill='#ffffff' stroke='#5f6368' stroke-width='1.5'/>
+<text class='t' x='680' y='98'>extern_c_main.cpp</text>
+<text class='m' x='680' y='122'>int add(int a, int b);</text>
+<text class='c' x='680' y='142'>没有 extern "C"，被当作 C++ 函数</text>
+
+<line x1='220' y1='154' x2='220' y2='208' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/><text class='lb' x='232' y='186'>gcc -c（C 编译器）</text>
+<line x1='680' y1='154' x2='680' y2='208' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/><text class='lb' x='692' y='186'>g++ -c（C++ 编译器）</text>
+
+<rect x='40' y='210' width='360' height='80' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text class='t' x='220' y='232'>mylib.o</text><text class='c' x='220' y='252'>定义的符号（没有名字修饰）</text><text class='sym' x='220' y='277' fill='#137333'>add</text>
+<rect x='500' y='210' width='360' height='80' rx='8' fill='#fef3e0' stroke='#e37400' stroke-width='1.5'/>
+<text class='t' x='680' y='232'>extern_c_main.o</text><text class='c' x='680' y='252'>需要的符号（C++ 名字修饰后）</text><text class='sym' x='680' y='277' fill='#e37400'>_Z3addii</text>
+<circle cx='450' cy='250' r='18' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/><text x='450' y='258' text-anchor='middle' font-size='22' fill='#c5221f'>≠</text>
+
+<line x1='220' y1='290' x2='300' y2='348' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<line x1='680' y1='290' x2='600' y2='348' stroke='#555' stroke-width='2' marker-end='url(#arrK)'/>
+<rect x='200' y='350' width='500' height='56' rx='8' fill='#f1f3f4' stroke='#5f6368' stroke-width='1.5'/>
+<text class='t' x='450' y='384'>链接器：按符号名在 mylib.o 里找 _Z3addii</text>
+<line x1='450' y1='406' x2='450' y2='430' stroke='#d93025' stroke-width='2' marker-end='url(#arrR)'/>
+<rect x='150' y='432' width='600' height='60' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text x='450' y='458' text-anchor='middle' font-family='Consolas,Courier New,monospace' font-size='15' font-weight='bold' fill='#c5221f'>undefined reference to `add(int, int)'</text>
+<text class='c' x='450' y='480'>库里只有 add，没有 _Z3addii，链接失败</text>
+</svg>
