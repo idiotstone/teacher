@@ -6,7 +6,7 @@
  *   - comment out the line below       -> normal version, compiles and runs
  * You can also leave this line commented and pass -DUSE_DEFAULT_ARG on the command line.
  */
-// #define USE_DEFAULT_ARG
+#define USE_DEFAULT_ARG
 
 /*
  * Demo switch 2: alternative to default parameter values in C

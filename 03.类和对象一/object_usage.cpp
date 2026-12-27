@@ -31,7 +31,6 @@ public:
 };
 
 Person g_p;     // global object: exists for the whole run of the program
-
 int main()
 {
     cout << "--- 1. global object ---" << endl;

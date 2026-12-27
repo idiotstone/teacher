@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='370' viewBox='0 0 900 370' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<rect width='900' height='370' fill='#ffffff'/>
+<text x='450' y='40' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>this 指向当前调用对象（座位号）</text>
+<rect x='60' y='80' width='260' height='90' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text x='190' y='115' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>对象 a</text>
+<text x='190' y='145' text-anchor='middle' font-size='14' fill='#5f6368'>mId = 1</text>
+<rect x='580' y='80' width='260' height='90' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text x='710' y='115' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>对象 b</text>
+<text x='710' y='145' text-anchor='middle' font-size='14' fill='#5f6368'>mId = 2</text>
+<rect x='60' y='230' width='260' height='60' rx='6' fill='#fef7e0' stroke='#e37400' stroke-width='1.5'/>
+<text x='190' y='265' text-anchor='middle' font-size='15' fill='#202124'>a.show()：this 指向 a</text>
+<rect x='580' y='230' width='260' height='60' rx='6' fill='#fef7e0' stroke='#e37400' stroke-width='1.5'/>
+<text x='710' y='265' text-anchor='middle' font-size='15' fill='#202124'>b.show()：this 指向 b</text>
+<text x='450' y='335' text-anchor='middle' font-size='14' fill='#5f6368'>this 是语言提供的特殊表达式：不能声明成普通形参，不能重新赋值；静态成员函数没有 this</text>
+</svg>

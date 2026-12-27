@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='340' viewBox='0 0 900 340' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<rect width='900' height='340' fill='#ffffff'/>
+<text x='450' y='40' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>禁止对象复制：两种写法</text>
+<rect x='60' y='80' width='380' height='150' rx='8' fill='#fef7e0' stroke='#e37400' stroke-width='1.5'/>
+<text x='250' y='112' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>旧式：private 声明、不定义</text>
+<text x='250' y='146' text-anchor='middle' font-size='13' fill='#5f6368'>类外调用：编译期报“私有”错误</text>
+<text x='250' y='170' text-anchor='middle' font-size='13' fill='#5f6368'>类内误用：可能拖到链接期才报错</text>
+<text x='250' y='200' text-anchor='middle' font-size='13' fill='#d93025'>诊断较晚，措辞不够直接</text>
+<rect x='480' y='80' width='380' height='150' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='670' y='112' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>现代：= delete（C++11 起）</text>
+<text x='670' y='146' text-anchor='middle' font-size='13' fill='#5f6368'>Person(const Person&amp;) = delete;</text>
+<text x='670' y='170' text-anchor='middle' font-size='13' fill='#5f6368'>编译期直接报“使用了已删除的函数”</text>
+<text x='670' y='200' text-anchor='middle' font-size='13' fill='#1e8e3e'>诊断更早、更明确，优先使用</text>
+<text x='450' y='290' text-anchor='middle' font-size='14' fill='#5f6368'>禁止复制只是拒绝该操作，不会修复类里其它的资源管理问题</text>
+</svg>

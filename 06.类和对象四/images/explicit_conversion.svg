@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='360' viewBox='0 0 900 360' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<rect width='900' height='360' fill='#ffffff'/>
+<text x='450' y='40' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>explicit：禁止单参数构造函数的隐式转换</text>
+<rect x='60' y='70' width='380' height='120' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='250' y='102' text-anchor='middle' font-size='16' font-weight='bold' fill='#1e8e3e'>无 explicit：允许隐式转换</text>
+<text x='250' y='136' text-anchor='middle' font-size='14' fill='#202124'>Test t2 = 30;   // 调用 Test(int)</text>
+<text x='250' y='168' text-anchor='middle' font-size='13' fill='#5f6368'>int 被悄悄转换成对象，可能掩盖错误</text>
+<rect x='480' y='70' width='380' height='120' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text x='670' y='102' text-anchor='middle' font-size='16' font-weight='bold' fill='#d93025'>explicit：禁止隐式转换</text>
+<text x='670' y='136' text-anchor='middle' font-size='14' fill='#202124'>Strict s2 = 50;   ✗ 编译错误</text>
+<text x='670' y='168' text-anchor='middle' font-size='13' fill='#5f6368'>必须显式写出构造调用</text>
+<rect x='60' y='220' width='800' height='80' rx='8' fill='#fef7e0' stroke='#e37400' stroke-width='1.5'/>
+<text x='460' y='252' text-anchor='middle' font-size='15' fill='#202124'>✓ Strict s1(50);   Strict s3 = Strict(50);   两种写法都合法</text>
+<text x='460' y='280' text-anchor='middle' font-size='13' fill='#5f6368'>对应演示：lesson06_explicit.cpp（取消 // Strict s2 = 50; 注释即可看到诊断）</text>
+</svg>

@@ -11,6 +11,7 @@
 
 ```c
 const int N = 2;
+int a[N] = {3};
 
 switch (x) {
 case N:       // C++：可以。C：报错

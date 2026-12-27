@@ -35,9 +35,11 @@ int main()
     // 1. a reference is another name of the same object
     std::printf("--- 1. a reference is an alias ---\n");
     int a = 10;
+    int b = 50;
     int &r = a;            // must be initialized when declared
-    r = 20;                // same as a = 20
-    std::printf("a = %d, r = %d\n", a, r);
+    r = b;                // same as a = 20
+    a = b;
+    std::printf("a = %d, r = %d, b = %d\n", a, r, b);
     std::printf("same address: %s\n", &r == &a ? "yes" : "no");
 
     // 2. pass by reference: the function changes the caller's variables

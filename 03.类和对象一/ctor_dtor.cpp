@@ -30,6 +30,7 @@ using namespace std;
 class Person {
 public:
     // Constructor: same name as the class, no return value, can be overloaded.
+    
     Person(const char *name, int age, char sex)
     {
         cout << "call Person(const char*, int, char): " << name << endl;

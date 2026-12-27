@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='940' height='380' viewBox='0 0 940 380' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<rect width='940' height='380' fill='#ffffff'/>
+<text x='470' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>delete-before-new 的风险 vs 安全顺序</text>
+<rect x='60' y='80' width='380' height='170' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text x='250' y='112' text-anchor='middle' font-size='16' font-weight='bold' fill='#d93025'>本课演示：delete-before-new</text>
+<text x='250' y='146' text-anchor='middle' font-size='14' fill='#202124'>① delete[] mpStr（旧资源没了）</text>
+<text x='250' y='172' text-anchor='middle' font-size='14' fill='#202124'>② new char[...]（可能失败/抛异常）</text>
+<text x='250' y='208' text-anchor='middle' font-size='13' fill='#5f6368'>② 失败：对象既无旧数据也无新数据</text>
+<text x='250' y='230' text-anchor='middle' font-size='13' fill='#5f6368'>后续析构可能操作无效指针</text>
+<rect x='500' y='80' width='380' height='170' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='690' y='112' text-anchor='middle' font-size='16' font-weight='bold' fill='#1e8e3e'>更安全：allocate-copy-commit</text>
+<text x='690' y='146' text-anchor='middle' font-size='14' fill='#202124'>① new char[...]（先分配新资源）</text>
+<text x='690' y='172' text-anchor='middle' font-size='14' fill='#202124'>② 复制内容成功</text>
+<text x='690' y='198' text-anchor='middle' font-size='14' fill='#202124'>③ delete[] 旧资源</text>
+<text x='690' y='224' text-anchor='middle' font-size='13' fill='#5f6368'>④ 接管新指针——旧值全程保持有效</text>
+<text x='470' y='300' text-anchor='middle' font-size='14' fill='#5f6368'>只有新资源完全准备好，才“提交”替换旧资源——04 课时《赋值运算符》讲过的原则</text>
+<text x='470' y='330' text-anchor='middle' font-size='13' fill='#5f6368'>本课的 operator= 和 operator&gt;&gt; 都保留了左边这种有风险的写法，留作对比讨论</text>
+</svg>

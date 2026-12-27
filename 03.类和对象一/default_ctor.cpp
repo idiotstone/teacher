@@ -22,7 +22,7 @@
 #include <iostream>
 using namespace std;
 
-// #define SHOW_NO_DEFAULT_CTOR
+#define SHOW_NO_DEFAULT_CTOR
 
 // No constructor written at all: the compiler generates an empty default constructor.
 class Plain {
@@ -43,6 +43,7 @@ public:
     Person() = default;
 #endif
 
+    Person() {};
     Person(const char *name, int age)
     {
         cout << "call Person(const char*, int)" << endl;

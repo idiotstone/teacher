@@ -14,6 +14,10 @@ void print()
 {
     std::cout << "A::print" << std::endl;
 }
+void print1()
+{
+    std::cout << "A::print" << std::endl;
+}
 } // namespace A
 
 namespace B {
@@ -23,9 +27,13 @@ void print()
 }
 } // namespace B
 
+using A::print;
+using namespace A;
+
 int main()
 {
-    A::print();   // call print in namespace A
+    print();   // call print in namespace A
+    print1();
     B::print();   // call print in namespace B
     return 0;
 }

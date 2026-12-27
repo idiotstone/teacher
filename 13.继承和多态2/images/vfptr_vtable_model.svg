@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='340' viewBox='0 0 900 340' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs><marker id='ar' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5f6368'/></marker></defs>
+<rect width='900' height='340' fill='#ffffff'/>
+<text x='450' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>vfptr / vftable 常见实现模型</text>
+<rect x='60' y='80' width='220' height='80' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text x='170' y='112' text-anchor='middle' font-size='14' font-weight='bold' fill='#202124'>VStudent 对象</text>
+<text x='170' y='138' text-anchor='middle' font-size='12' fill='#5f6368'>vfptr | name_ | age_ | id_</text>
+<line x1='170' y1='160' x2='170' y2='220' stroke='#5f6368' stroke-width='2' marker-end='url(#ar)'/>
+<rect x='60' y='220' width='280' height='100' rx='8' fill='#f3e8fd' stroke='#8430ce' stroke-width='1.5'/>
+<text x='200' y='245' text-anchor='middle' font-size='14' font-weight='bold' fill='#202124'>VStudent 的 vftable</text>
+<text x='200' y='270' text-anchor='middle' font-size='12' fill='#202124'>show → &amp;VStudent::show</text>
+<text x='200' y='292' text-anchor='middle' font-size='12' fill='#5f6368'>（覆盖后指向派生类版本）</text>
+<rect x='560' y='80' width='300' height='80' rx='8' fill='#fef7e0' stroke='#e37400' stroke-width='1.5'/>
+<text x='710' y='112' text-anchor='middle' font-size='14' fill='#202124'>VPerson* vp2 = &amp;vstu;</text>
+<text x='710' y='138' text-anchor='middle' font-size='13' fill='#202124'>vp2-&gt;show();  // 虚调用</text>
+<text x='650' y='250' text-anchor='middle' font-size='13' fill='#5f6368'>运行期：查 vfptr → 查 vftable → 调用最终覆盖函数</text>
+<text x='450' y='320' text-anchor='middle' font-size='13' fill='#d93025'>标准只保证这个语义；vfptr 的位置、vftable 的具体形式由编译器实现决定</text>
+</svg>

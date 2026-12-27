@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='340' viewBox='0 0 900 340' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<rect width='900' height='340' fill='#ffffff'/>
+<text x='450' y='40' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>NRVO 开启与关闭的调用次数对比</text>
+<rect x='60' y='80' width='360' height='140' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='240' y='112' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>默认编译（允许 NRVO）</text>
+<text x='240' y='146' text-anchor='middle' font-size='15' fill='#202124'>4 次构造 / 4 次析构</text>
+<text x='240' y='176' text-anchor='middle' font-size='13' fill='#5f6368'>tmpPerson 直接成为返回值</text>
+<text x='240' y='198' text-anchor='middle' font-size='13' fill='#5f6368'>没有额外的拷贝构造</text>
+<rect x='480' y='80' width='360' height='140' rx='8' fill='#fef7e0' stroke='#e37400' stroke-width='1.5'/>
+<text x='660' y='112' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>-fno-elide-constructors</text>
+<text x='660' y='146' text-anchor='middle' font-size='15' fill='#202124'>5 次构造 / 5 次析构</text>
+<text x='660' y='176' text-anchor='middle' font-size='13' fill='#5f6368'>多一次 Person(const Person&amp;)</text>
+<text x='660' y='198' text-anchor='middle' font-size='13' fill='#5f6368'>和对应的一次 ~Person()</text>
+<text x='450' y='270' text-anchor='middle' font-size='14' fill='#5f6368'>多出的这一组，就是 NRVO 原本省掉的“返回时的拷贝”</text>
+<text x='450' y='300' text-anchor='middle' font-size='13' fill='#d93025'>NRVO 只是允许，不是强制：不能假设它一定发生</text>
+</svg>

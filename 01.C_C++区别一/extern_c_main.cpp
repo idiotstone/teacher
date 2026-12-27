@@ -25,7 +25,17 @@ int add(int a, int b);
 #else
 
 // mylib.h wraps the declaration in extern "C": the compiler looks for the symbol `add`.
-#include "mylib.h"
+// #include "mylib.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int add(int a, int b);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
 

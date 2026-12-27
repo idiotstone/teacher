@@ -111,9 +111,9 @@ int main()
     }
     cout << "empty = " << st.empty() << endl;
 
-#ifdef SHOW_POP_EMPTY_ASSERT
+// #ifdef SHOW_POP_EMPTY_ASSERT
     st.pop();       // assertion failed: !empty() && "stack is empty"
-#endif
+// #endif
 
     return 0;
 }

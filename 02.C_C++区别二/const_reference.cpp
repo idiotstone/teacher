@@ -88,7 +88,6 @@ int main()
     // 4. a const reference can bind to a temporary object
     std::printf("--- 4. const reference accepts a temporary ---\n");
     print_const_ref(Doc(5));
-
 #ifdef ERR_TEMP
     // Error: cannot bind non-const lvalue reference of type 'Doc&' to an rvalue of type 'Doc'.
     print_ref(Doc(5));

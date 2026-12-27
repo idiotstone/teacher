@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='940' height='380' viewBox='0 0 940 380' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<rect width='940' height='380' fill='#ffffff'/>
+<text x='470' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>Vector&lt;T&gt; 的三指针模型</text>
+<rect x='80' y='90' width='300' height='50' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text x='230' y='122' text-anchor='middle' font-size='14' fill='#202124'>有效元素（size）</text>
+<rect x='380' y='90' width='280' height='50' fill='#f1f3f4' stroke='#9aa0a6' stroke-width='1.5' stroke-dasharray='4 3'/>
+<text x='520' y='122' text-anchor='middle' font-size='14' fill='#5f6368'>未使用容量</text>
+<line x1='80' y1='80' x2='80' y2='150' stroke='#1e8e3e' stroke-width='2'/>
+<text x='80' y='70' text-anchor='middle' font-size='13' font-weight='bold' fill='#1e8e3e'>_first</text>
+<line x1='380' y1='80' x2='380' y2='150' stroke='#e37400' stroke-width='2'/>
+<text x='380' y='70' text-anchor='middle' font-size='13' font-weight='bold' fill='#e37400'>_last</text>
+<line x1='660' y1='80' x2='660' y2='150' stroke='#8430ce' stroke-width='2'/>
+<text x='660' y='70' text-anchor='middle' font-size='13' font-weight='bold' fill='#8430ce'>_end</text>
+<text x='230' y='175' text-anchor='middle' font-size='13' fill='#5f6368'>size() = _last - _first</text>
+<text x='520' y='175' text-anchor='middle' font-size='13' fill='#5f6368'>capacity() = _end - _first</text>
+<text x='470' y='230' text-anchor='middle' font-size='15' font-weight='bold' fill='#202124'>满了（_last == _end）就扩容：</text>
+<text x='470' y='260' text-anchor='middle' font-size='14' fill='#5f6368'>申请新内存 → 逐元素拷贝 → 释放旧内存 → 三个指针一起更新</text>
+<rect x='120' y='285' width='700' height='60' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text x='470' y='312' text-anchor='middle' font-size='14' fill='#d93025'>扩容后旧地址失效：扩容前保存的指向容器内部的指针/引用都不能再用</text>
+<text x='470' y='334' text-anchor='middle' font-size='13' fill='#5f6368'>oldCap 为 0 时 oldCap*2 仍是 0，必须特殊处理为至少 1</text>
+</svg>

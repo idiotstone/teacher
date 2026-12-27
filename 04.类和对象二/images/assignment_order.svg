@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='380' viewBox='0 0 900 380' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs><marker id='ar' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5f6368'/></marker></defs>
+<rect width='900' height='380' fill='#ffffff'/>
+<text x='450' y='40' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>赋值运算符的安全顺序：先准备，后提交</text>
+<rect x='40' y='80' width='190' height='70' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text x='135' y='120' text-anchor='middle' font-size='14' fill='#202124'>1. 自赋值检查</text>
+<rect x='260' y='80' width='190' height='70' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='355' y='112' text-anchor='middle' font-size='14' fill='#202124'>2. 分配并复制</text>
+<text x='355' y='134' text-anchor='middle' font-size='13' fill='#5f6368'>新资源</text>
+<rect x='480' y='80' width='190' height='70' rx='8' fill='#fef7e0' stroke='#e37400' stroke-width='1.5'/>
+<text x='575' y='120' text-anchor='middle' font-size='14' fill='#202124'>3. 释放旧资源</text>
+<rect x='700' y='80' width='170' height='70' rx='8' fill='#f3e8fd' stroke='#8430ce' stroke-width='1.5'/>
+<text x='785' y='112' text-anchor='middle' font-size='14' fill='#202124'>4. 接管指针</text>
+<text x='785' y='134' text-anchor='middle' font-size='13' fill='#5f6368'>并 return *this</text>
+<line x1='230' y1='115' x2='260' y2='115' stroke='#5f6368' stroke-width='2' marker-end='url(#ar)'/>
+<line x1='450' y1='115' x2='480' y2='115' stroke='#5f6368' stroke-width='2' marker-end='url(#ar)'/>
+<line x1='670' y1='115' x2='700' y2='115' stroke='#5f6368' stroke-width='2' marker-end='url(#ar)'/>
+<rect x='60' y='210' width='780' height='70' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text x='450' y='240' text-anchor='middle' font-size='15' fill='#d93025'>✗ 错误顺序：先 delete 旧资源，再 new 新资源</text>
+<text x='450' y='265' text-anchor='middle' font-size='13' fill='#5f6368'>若 new 失败（抛出异常），旧资源已被释放，目标对象变成无效状态</text>
+<text x='450' y='330' text-anchor='middle' font-size='14' fill='#5f6368'>对应演示：lesson04_copy.cpp 的 operator=</text>
+</svg>

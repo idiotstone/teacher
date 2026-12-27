@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='340' viewBox='0 0 900 340' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<rect width='900' height='340' fill='#ffffff'/>
+<text x='450' y='40' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>const 成员与引用成员必须用初始化列表</text>
+<rect x='60' y='80' width='380' height='160' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text x='250' y='112' text-anchor='middle' font-size='16' font-weight='bold' fill='#d93025'>✗ 错误：在函数体中赋值</text>
+<text x='250' y='146' text-anchor='middle' font-size='14' fill='#202124'>Holder(int id, int &amp;ref) { mId = id; mRef = ref; }</text>
+<text x='250' y='180' text-anchor='middle' font-size='14' fill='#5f6368'>const 不能赋值；引用必须在定义时绑定</text>
+<text x='250' y='210' text-anchor='middle' font-size='14' fill='#5f6368'>函数体执行前成员已经构造</text>
+<rect x='480' y='80' width='380' height='160' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='670' y='112' text-anchor='middle' font-size='16' font-weight='bold' fill='#1e8e3e'>✓ 正确：初始化列表</text>
+<text x='670' y='146' text-anchor='middle' font-size='14' fill='#202124'>Holder(int id, int &amp;ref) : mId(id), mRef(ref) {}</text>
+<text x='670' y='180' text-anchor='middle' font-size='14' fill='#5f6368'>在对象构造时直接初始化</text>
+<text x='670' y='210' text-anchor='middle' font-size='14' fill='#5f6368'>const 与引用成员的唯一合法写法</text>
+<text x='450' y='290' text-anchor='middle' font-size='14' fill='#5f6368'>对应演示：lesson05_member_order.cpp 中的 Holder 类</text>
+</svg>

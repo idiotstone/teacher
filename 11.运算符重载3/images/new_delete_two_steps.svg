@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='940' height='340' viewBox='0 0 940 340' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs><marker id='ar' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5f6368'/></marker></defs>
+<rect width='940' height='340' fill='#ffffff'/>
+<text x='470' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>new / delete 的两步拆解</text>
+<rect x='60' y='80' width='360' height='100' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text x='240' y='108' text-anchor='middle' font-size='15' font-weight='bold' fill='#202124'>new Test(7)</text>
+<text x='240' y='136' text-anchor='middle' font-size='13' fill='#202124'>① operator new 开内存</text>
+<text x='240' y='160' text-anchor='middle' font-size='13' fill='#202124'>② 调用构造函数</text>
+<rect x='520' y='80' width='360' height='100' rx='8' fill='#fef7e0' stroke='#e37400' stroke-width='1.5'/>
+<text x='700' y='108' text-anchor='middle' font-size='15' font-weight='bold' fill='#202124'>delete p</text>
+<text x='700' y='136' text-anchor='middle' font-size='13' fill='#202124'>① 调用析构函数</text>
+<text x='700' y='160' text-anchor='middle' font-size='13' fill='#202124'>② operator delete 还内存</text>
+<line x1='420' y1='130' x2='520' y2='130' stroke='#5f6368' stroke-width='2' marker-end='url(#ar)'/>
+<text x='470' y='115' text-anchor='middle' font-size='11' fill='#5f6368'>顺序相反</text>
+<text x='470' y='240' text-anchor='middle' font-size='14' fill='#5f6368'>new：先有内存才能构造；delete：先析构（访问还有效的内存）再还内存</text>
+<text x='470' y='270' text-anchor='middle' font-size='13' fill='#5f6368'>operator new 失败会抛异常，构造函数根本不会被调用</text>
+</svg>

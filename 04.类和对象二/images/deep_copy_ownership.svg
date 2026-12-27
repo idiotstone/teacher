@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='400' viewBox='0 0 900 400' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<defs><marker id='ar' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5f6368'/></marker></defs>
+<rect width='900' height='400' fill='#ffffff'/>
+<text x='450' y='40' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>深拷贝：一个对象一份资源，各自负责释放</text>
+<rect x='60' y='80' width='260' height='100' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text x='190' y='115' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>对象 a</text>
+<text x='190' y='145' text-anchor='middle' font-size='14' fill='#5f6368'>mpName = 0x1000</text>
+<rect x='580' y='80' width='260' height='100' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text x='710' y='115' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>对象 b（Person b = a）</text>
+<text x='710' y='145' text-anchor='middle' font-size='14' fill='#5f6368'>mpName = 0x2000（不同地址）</text>
+<line x1='190' y1='180' x2='190' y2='268' stroke='#5f6368' stroke-width='2' marker-end='url(#ar)'/>
+<line x1='710' y1='180' x2='710' y2='268' stroke='#5f6368' stroke-width='2' marker-end='url(#ar)'/>
+<rect x='60' y='270' width='260' height='60' rx='6' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='190' y='296' text-anchor='middle' font-size='14' fill='#202124'>堆块 0x1000："zhang"</text>
+<text x='190' y='318' text-anchor='middle' font-size='13' fill='#5f6368'>由 a 析构时释放</text>
+<rect x='580' y='270' width='260' height='60' rx='6' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='710' y='296' text-anchor='middle' font-size='14' fill='#202124'>堆块 0x2000："zhang"（副本）</text>
+<text x='710' y='318' text-anchor='middle' font-size='13' fill='#5f6368'>由 b 析构时释放</text>
+<text x='450' y='365' text-anchor='middle' font-size='14' fill='#5f6368'>复制后两地址、两份内容，任一对象修改或析构都不影响另一对象</text>
+</svg>

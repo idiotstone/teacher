@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='920' height='360' viewBox='0 0 920 360' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<rect width='920' height='360' fill='#ffffff'/>
+<text x='460' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>成员写法 vs 全局写法</text>
+<rect x='60' y='70' width='380' height='120' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text x='250' y='100' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>成员写法</text>
+<text x='250' y='130' text-anchor='middle' font-size='14' fill='#202124'>c1 + c2  →  c1.operator+(c2)</text>
+<text x='250' y='160' text-anchor='middle' font-size='13' fill='#5f6368'>左操作数必须是能调用成员的类类型</text>
+<rect x='480' y='70' width='380' height='120' rx='8' fill='#e6f4ea' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='670' y='100' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>全局写法</text>
+<text x='670' y='130' text-anchor='middle' font-size='14' fill='#202124'>c1 * c2  →  ::operator*(c1, c2)</text>
+<text x='670' y='160' text-anchor='middle' font-size='13' fill='#5f6368'>两个操作数都是参数，左边可以是内置类型</text>
+<rect x='150' y='230' width='620' height='70' rx='8' fill='#fce8e6' stroke='#d93025' stroke-width='1.5'/>
+<text x='460' y='260' text-anchor='middle' font-size='15' fill='#d93025'>5 + c1 若用成员写法 → 5.operator+(c1)：int 没有成员函数，编译失败</text>
+<text x='460' y='285' text-anchor='middle' font-size='13' fill='#5f6368'>要支持内置类型在左边，必须用全局写法</text>
+</svg>

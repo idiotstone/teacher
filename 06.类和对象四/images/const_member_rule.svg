@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='360' viewBox='0 0 900 360' font-family='Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif'>
+<rect width='900' height='360' fill='#ffffff'/>
+<text x='450' y='40' text-anchor='middle' font-size='22' font-weight='bold' fill='#202124'>const 成员函数：this 变为指向 const 对象的指针</text>
+<rect x='60' y='80' width='380' height='160' rx='8' fill='#e8f0fe' stroke='#1a73e8' stroke-width='1.5'/>
+<text x='250' y='112' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>普通成员函数</text>
+<text x='250' y='146' text-anchor='middle' font-size='14' fill='#202124'>void setValue(int v)</text>
+<text x='250' y='176' text-anchor='middle' font-size='14' fill='#5f6368'>this 类型：Counter *</text>
+<text x='250' y='206' text-anchor='middle' font-size='14' fill='#1e8e3e'>可以修改普通成员</text>
+<rect x='480' y='80' width='380' height='160' rx='8' fill='#fef7e0' stroke='#e37400' stroke-width='1.5'/>
+<text x='670' y='112' text-anchor='middle' font-size='16' font-weight='bold' fill='#202124'>const 成员函数</text>
+<text x='670' y='146' text-anchor='middle' font-size='14' fill='#202124'>int getValue() const</text>
+<text x='670' y='176' text-anchor='middle' font-size='14' fill='#5f6368'>this 类型：const Counter *</text>
+<text x='670' y='206' text-anchor='middle' font-size='14' fill='#d93025'>不能修改普通成员</text>
+<text x='450' y='290' text-anchor='middle' font-size='15' fill='#202124'>例外：mutable 成员（如 mReadCount）在 const 函数中仍可修改</text>
+<text x='450' y='320' text-anchor='middle' font-size='13' fill='#5f6368'>对应演示：lesson06_mutable.cpp</text>
+</svg>
